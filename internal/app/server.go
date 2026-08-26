@@ -109,7 +109,7 @@ func (s *Server) Reset(ctx context.Context) error {
 		db.Close()
 		return err
 	}
-	if err := seed.SeedBaseline(db); err != nil {
+	if err := seed.SeedBaseline(db, s.cfg); err != nil {
 		db.Close()
 		return err
 	}

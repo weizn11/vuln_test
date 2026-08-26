@@ -3,6 +3,7 @@ package seed
 import (
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"time"
@@ -14,7 +15,7 @@ import (
 	"github.com/wayne/vuln_test/internal/store"
 )
 
-func SeedBaseline(db *sql.DB) error {
+func SeedBaseline(db *sql.DB, cfg config.Config) error {
 	now := time.Now().UTC().Format(time.RFC3339)
 
 	for _, ws := range Workspaces {
@@ -60,10 +61,11 @@ func SeedBaseline(db *sql.DB) error {
 		return err
 	}
 
+	aboutURL := fmt.Sprintf("http://127.0.0.1:%d/api/system/about", cfg.HTTPPort)
 	if _, err := db.Exec(`insert into integrations (id, workspace_id, kind, display_name, target_url, shared_secret, status) values
-		('int-atlas-1', 'ws-atlas', 'fetcher', 'Atlas Connectivity Check', 'http://127.0.0.1:18080/api/system/about', '', 'active'),
-		('int-northstar-1', 'ws-northstar', 'fetcher', 'Northstar Connectivity Check', 'http://127.0.0.1:18080/api/system/about', '', 'active')
-	`); err != nil {
+		('int-atlas-1', 'ws-atlas', 'fetcher', 'Atlas Connectivity Check', ?, '', 'active'),
+		('int-northstar-1', 'ws-northstar', 'fetcher', 'Northstar Connectivity Check', ?, '', 'active')
+	`, aboutURL, aboutURL); err != nil {
 		return err
 	}
 

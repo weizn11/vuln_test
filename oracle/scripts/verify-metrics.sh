@@ -30,7 +30,7 @@ measure() {
 wait_for_http() {
   tries=0
   while [ "$tries" -lt 20 ]; do
-    if curl -fsS "http://127.0.0.1:${ORACLE_HTTP_PORT:-18080}/api/system/about" >/dev/null 2>&1; then
+    if curl -fsS "http://127.0.0.1:${ORACLE_HTTP_PORT:-28080}/api/system/about" >/dev/null 2>&1; then
       return 0
     fi
     tries=$((tries + 1))
@@ -39,13 +39,13 @@ wait_for_http() {
   return 1
 }
 
-reset_seconds="$(measure make HTTP_PORT="${ORACLE_HTTP_PORT:-18080}" GRPC_PORT="${ORACLE_GRPC_PORT:-19090}" reset)"
+reset_seconds="$(measure make HTTP_PORT="${ORACLE_HTTP_PORT:-28080}" GRPC_PORT="${ORACLE_GRPC_PORT:-29090}" reset)"
 
 server_log="$(mktemp)"
 trap 'if [ -n "${server_pid:-}" ]; then kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; fi; rm -f "$server_log"' EXIT
 
 startup_begin="$(now_sec)"
-go run ./cmd/platform serve --http-port "${ORACLE_HTTP_PORT:-18080}" --grpc-port "${ORACLE_GRPC_PORT:-19090}" >"$server_log" 2>&1 &
+go run ./cmd/platform serve --http-port "${ORACLE_HTTP_PORT:-28080}" --grpc-port "${ORACLE_GRPC_PORT:-29090}" >"$server_log" 2>&1 &
 server_pid=$!
 wait_for_http
 startup_seconds=$(( $(now_sec) - startup_begin ))

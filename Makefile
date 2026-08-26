@@ -1,7 +1,7 @@
 GO ?= go
 PROTOC ?= protoc
-HTTP_PORT ?= 18080
-GRPC_PORT ?= 19090
+HTTP_PORT ?= 28080
+GRPC_PORT ?= 29090
 GO_BIN := $(shell $(GO) env GOPATH)/bin
 
 .PHONY: proto run reset test tidy oracle-smoke oracle-one oracle-all scan-budget verify-metrics

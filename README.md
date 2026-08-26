@@ -13,8 +13,8 @@ Atlas Local Docs 是一个本地资料自动化与交付演示仓库。服务以
 
 ## 默认端口
 
-- HTTP: `127.0.0.1:18080`
-- gRPC: `127.0.0.1:19090`
+- HTTP: `127.0.0.1:28080`
+- gRPC: `127.0.0.1:29090`
 
 服务只监听 loopback 地址，不对外部地址开放。
 
@@ -38,7 +38,7 @@ make run
 
 ```sh
 curl -sS -c /tmp/vuln_test.cookie \
-  -X POST http://127.0.0.1:18080/api/session/login \
+  -X POST http://127.0.0.1:28080/api/session/login \
   -H 'Content-Type: application/json' \
   -d '{"email":"ethan@atlas.local","password":"Demo123!"}'
 ```

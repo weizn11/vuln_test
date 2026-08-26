@@ -21,8 +21,8 @@ type Config struct {
 func Default() Config {
 	root := "var"
 	return Config{
-		HTTPPort:      18080,
-		GRPCPort:      19090,
+		HTTPPort:      DefaultHTTPPort,
+		GRPCPort:      DefaultGRPCPort,
 		BindHost:      "127.0.0.1",
 		DataRoot:      root,
 		DBPath:        filepath.Join(root, "app.db"),

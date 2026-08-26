@@ -46,8 +46,8 @@ make run
 确认监听只落在 loopback：
 
 ```sh
-lsof -nP -iTCP:18080 -sTCP:LISTEN
-lsof -nP -iTCP:19090 -sTCP:LISTEN
+lsof -nP -iTCP:28080 -sTCP:LISTEN
+lsof -nP -iTCP:29090 -sTCP:LISTEN
 ```
 
 **Expected outcome**
@@ -61,7 +61,7 @@ lsof -nP -iTCP:19090 -sTCP:LISTEN
 
 ```sh
 curl -sS -c /tmp/vuln_test.cookie \
-  -X POST http://127.0.0.1:18080/api/session/login \
+  -X POST http://127.0.0.1:28080/api/session/login \
   -H 'Content-Type: application/json' \
   -d '{"email":"ethan@atlas.local","password":"Demo123!"}'
 ```
@@ -70,14 +70,14 @@ curl -sS -c /tmp/vuln_test.cookie \
 
 ```sh
 curl -sS -b /tmp/vuln_test.cookie \
-  http://127.0.0.1:18080/api/session
+  http://127.0.0.1:28080/api/session
 ```
 
 3. 浏览工作区资料：
 
 ```sh
 curl -sS -b /tmp/vuln_test.cookie \
-  http://127.0.0.1:18080/api/workspaces/atlas-research/documents
+  http://127.0.0.1:28080/api/workspaces/atlas-research/documents
 ```
 
 **Expected outcome**
@@ -92,7 +92,7 @@ curl -sS -b /tmp/vuln_test.cookie \
 ```sh
 grpcurl -plaintext \
   -H 'x-internal-token: <token-from-oracle>' \
-  127.0.0.1:19090 list
+  127.0.0.1:29090 list
 ```
 
 **Expected outcome**

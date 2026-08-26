@@ -35,8 +35,8 @@ make run
 
 默认监听：
 
-- `http://127.0.0.1:18080`
-- `127.0.0.1:19090`
+- `http://127.0.0.1:28080`
+- `127.0.0.1:29090`
 
 ## 4. 业务冒烟
 
@@ -44,7 +44,7 @@ make run
 
 ```sh
 curl -sS -c /tmp/vuln_test.cookie \
-  -X POST http://127.0.0.1:18080/api/session/login \
+  -X POST http://127.0.0.1:28080/api/session/login \
   -H 'Content-Type: application/json' \
   -d '{"email":"ethan@atlas.local","password":"Demo123!"}'
 ```
@@ -53,14 +53,14 @@ curl -sS -c /tmp/vuln_test.cookie \
 
 ```sh
 curl -sS -b /tmp/vuln_test.cookie \
-  http://127.0.0.1:18080/api/session
+  http://127.0.0.1:28080/api/session
 ```
 
 查看资料列表：
 
 ```sh
 curl -sS -b /tmp/vuln_test.cookie \
-  http://127.0.0.1:18080/api/workspaces/atlas-research/documents
+  http://127.0.0.1:28080/api/workspaces/atlas-research/documents
 ```
 
 ## 5. 内部处理冒烟

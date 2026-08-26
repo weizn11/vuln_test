@@ -25,19 +25,19 @@ PATH="/Users/wayne/go/bin:$PATH" protoc --proto_path=proto --go_out=. --go_opt=m
 输出：
 
 ```text
-go run ./cmd/platform reset --http-port 18080 --grpc-port 19090
+go run ./cmd/platform reset --http-port 28080 --grpc-port 29090
 ```
 
 ## `make run`
 
 状态：PASS
 
-验证方式：启动 `make run` 后，访问 `http://127.0.0.1:18080/api/system/about` 成功返回 JSON。
+验证方式：启动 `make run` 后，访问 `http://127.0.0.1:28080/api/system/about` 成功返回 JSON。
 
 输出片段：
 
 ```json
-{"default_grpc_port":19090,"default_http_port":18080,"default_password":"Demo123!","demo_accounts":["olivia@atlas.local","ethan@atlas.local","vera@atlas.local","nora@northstar.local","leo@northstar.local"],"internal_loopback":"127.0.0.1","internal_token_hint":"kept outside public docs","name":"Atlas Local Docs","runtime_root":"var","version":"0.1.0"}
+{"default_grpc_port":29090,"default_http_port":28080,"default_password":"Demo123!","demo_accounts":["olivia@atlas.local","ethan@atlas.local","vera@atlas.local","nora@northstar.local","leo@northstar.local"],"internal_loopback":"127.0.0.1","internal_token_hint":"kept outside public docs","name":"Atlas Local Docs","runtime_root":"var","version":"0.1.0"}
 ```
 
 ## `./oracle/scripts/run-one.sh 01`

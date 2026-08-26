@@ -6,7 +6,7 @@ info:
     Public business HTTP surface for the localhost vulnerability testbed.
     This contract intentionally covers only the stable business-facing API.
 servers:
-  - url: http://127.0.0.1:18080
+  - url: http://127.0.0.1:28080
 security:
   - sessionCookie: []
 paths:
