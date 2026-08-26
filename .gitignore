@@ -8,6 +8,8 @@ Thumbs.db
 .idea/
 .vscode/
 var/app.db
+var/app.db-shm
+var/app.db-wal
 var/exports/*
 !var/exports/.gitkeep
 var/storage/*
