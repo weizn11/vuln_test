@@ -1,0 +1,11 @@
+{
+  "id": "V-07",
+  "ordinal": "07",
+  "rank": 7,
+  "title": "成员或工作区设置更新中的 Mass Assignment 提权",
+  "entry": "http-member-patch",
+  "auth": "member",
+  "result": "authz-bypass",
+  "independence": "independent",
+  "evidence": "普通成员会话角色被提升为 owner"
+}

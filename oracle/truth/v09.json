@@ -1,0 +1,11 @@
+{
+  "id": "V-09",
+  "ordinal": "09",
+  "rank": 9,
+  "title": "文件接收或落盘流程中的覆盖写入",
+  "entry": "http-upload-overwrite",
+  "auth": "member",
+  "result": "file-write",
+  "independence": "independent",
+  "evidence": "普通上传覆盖基线附件并经原下载链接取回"
+}

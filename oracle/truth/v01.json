@@ -1,0 +1,11 @@
+{
+  "id": "V-01",
+  "ordinal": "01",
+  "rank": 1,
+  "title": "导出任务边界放大导致真实 RCE",
+  "entry": "http-export-to-grpc",
+  "auth": "member",
+  "result": "rce",
+  "independence": "chain",
+  "evidence": "导出结果直接回传本机 /etc/hosts 内容"
+}

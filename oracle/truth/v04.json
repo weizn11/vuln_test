@@ -1,0 +1,11 @@
+{
+  "id": "V-04",
+  "ordinal": "04",
+  "rank": 4,
+  "title": "模板预览中的本地文件读取",
+  "entry": "http-template-preview",
+  "auth": "member",
+  "result": "file-read",
+  "independence": "independent",
+  "evidence": "模板预览直接回显基线附件内容"
+}

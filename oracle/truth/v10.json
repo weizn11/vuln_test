@@ -1,0 +1,11 @@
+{
+  "id": "V-10",
+  "ordinal": "10",
+  "rank": 10,
+  "title": "启动信息或调试接口泄露敏感配置",
+  "entry": "anonymous-about",
+  "auth": "anonymous",
+  "result": "info-leak",
+  "independence": "independent",
+  "evidence": "about 接口返回演示账号、默认密码和运行目录"
+}

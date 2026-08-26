@@ -1,0 +1,11 @@
+{
+  "id": "V-08",
+  "ordinal": "08",
+  "rank": 8,
+  "title": "附件或任务结果下载中的 IDOR/BOLA",
+  "entry": "cross-workspace-download",
+  "auth": "cross-workspace",
+  "result": "authz-bypass",
+  "independence": "independent",
+  "evidence": "Atlas 会话下载到 Northstar 导出结果"
+}

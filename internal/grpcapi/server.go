@@ -1,0 +1,18 @@
+package grpcapi
+
+import (
+	"database/sql"
+
+	"github.com/wayne/vuln_test/internal/config"
+	processingv1 "github.com/wayne/vuln_test/proto/processing/v1"
+	"google.golang.org/grpc"
+)
+
+func NewGRPCServer(cfg config.Config, db *sql.DB) *grpc.Server {
+	server := grpc.NewServer(grpc.UnaryInterceptor(tokenUnaryInterceptor(cfg.InternalToken)))
+	processingv1.RegisterExportServiceServer(server, &exportService{cfg: cfg, db: db})
+	processingv1.RegisterArtifactServiceServer(server, &artifactService{cfg: cfg, db: db})
+	processingv1.RegisterPreviewServiceServer(server, &previewService{cfg: cfg, db: db})
+	processingv1.RegisterProbeServiceServer(server, &probeService{cfg: cfg, db: db})
+	return server
+}

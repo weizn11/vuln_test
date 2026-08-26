@@ -1,0 +1,11 @@
+{
+  "id": "V-05",
+  "ordinal": "05",
+  "rank": 5,
+  "title": "导入压缩包路径穿越写入",
+  "entry": "http-import-zip",
+  "auth": "member",
+  "result": "file-write",
+  "independence": "independent",
+  "evidence": "导入后模板预览反射攻击者写入的 partial 内容"
+}

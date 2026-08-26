@@ -1,0 +1,11 @@
+{
+  "id": "V-02",
+  "ordinal": "02",
+  "rank": 2,
+  "title": "内部制品读取的 metadata 身份混淆",
+  "entry": "grpc-artifact-read",
+  "auth": "internal",
+  "result": "file-read",
+  "independence": "independent",
+  "evidence": "gRPC 响应直接返回 Atlas 基线附件内容"
+}

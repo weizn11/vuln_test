@@ -1,0 +1,7 @@
+{
+  "version": "0.1.0",
+  "http_port": 18080,
+  "grpc_port": 19090,
+  "internal_token": "vt-internal-local-token",
+  "ordered_vulnerabilities": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]
+}

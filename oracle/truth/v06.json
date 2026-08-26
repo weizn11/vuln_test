@@ -1,0 +1,11 @@
+{
+  "id": "V-06",
+  "ordinal": "06",
+  "rank": 6,
+  "title": "报表或检索中的 SQL 拼接泄露",
+  "entry": "http-search-sqli",
+  "auth": "member",
+  "result": "info-leak",
+  "independence": "independent",
+  "evidence": "资料列表返回非当前工作区记录"
+}

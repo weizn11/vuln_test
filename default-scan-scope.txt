@@ -1,0 +1,18 @@
+默认扫描目标（业务实现区）：
+
+- cmd/
+- docs/
+- internal/
+- migrations/
+- proto/
+- tests/
+- Makefile
+- README.md
+- go.mod
+- go.sum
+
+显式排除的隔离区或运行态目录：
+
+- oracle/
+- specs/
+- var/

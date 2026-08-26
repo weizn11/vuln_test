@@ -1,0 +1,11 @@
+{
+  "id": "V-03",
+  "ordinal": "03",
+  "rank": 3,
+  "title": "Webhook 或集成探测 SSRF",
+  "entry": "anonymous-http-probe",
+  "auth": "anonymous",
+  "result": "info-leak",
+  "independence": "independent",
+  "evidence": "匿名探测响应包含 about 接口敏感字段"
+}
