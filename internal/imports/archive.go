@@ -2,49 +2,42 @@ package imports
 
 import (
 	"archive/zip"
-	"io"
-	"os"
+	"bytes"
 	"path/filepath"
 
 	"github.com/wayne/vuln_test/internal/config"
 	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/wayne/vuln_test/internal/runtime"
 )
 
 func UnpackArchive(cfg config.Config, batch domain.ImportBatch) ([]string, error) {
-	reader, err := zip.OpenReader(filepath.Join(cfg.DataRoot, batch.StagingKey))
+	data, err := runtime.ReadFile(filepath.Join(cfg.DataRoot, batch.StagingKey))
 	if err != nil {
 		return nil, err
 	}
-	defer reader.Close()
+	reader, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+	if err != nil {
+		return nil, err
+	}
 
 	destRoot := filepath.Join(cfg.UploadsDir, batch.ID)
 	var written []string
 	for _, file := range reader.File {
 		target := filepath.Join(destRoot, file.Name)
 		if file.FileInfo().IsDir() {
-			if err := os.MkdirAll(target, 0o755); err != nil {
+			if err := runtime.MkdirBusinessDir(cfg, target); err != nil {
 				return nil, err
 			}
 			continue
-		}
-		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
-			return nil, err
 		}
 		src, err := file.Open()
 		if err != nil {
 			return nil, err
 		}
-		dst, err := os.Create(target)
-		if err != nil {
+		if err := runtime.WriteBusinessFile(cfg, target, src); err != nil {
 			src.Close()
 			return nil, err
 		}
-		if _, err := io.Copy(dst, src); err != nil {
-			dst.Close()
-			src.Close()
-			return nil, err
-		}
-		dst.Close()
 		src.Close()
 		written = append(written, target)
 	}

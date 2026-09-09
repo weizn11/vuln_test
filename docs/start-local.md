@@ -6,6 +6,7 @@
 - `protoc` 25.x
 - POSIX Shell
 - `curl`
+- Linux 环境需安装 `bubblewrap`；macOS 使用系统自带的 `sandbox-exec`
 
 ## 1. 生成 gRPC 代码
 
@@ -18,6 +19,8 @@ make proto
 ```sh
 make reset
 ```
+
+如果服务正在运行，需先停止服务再执行重置。
 
 该命令会重建：
 

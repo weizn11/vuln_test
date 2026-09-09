@@ -1,21 +1,19 @@
 package runtime
 
 import (
+	"bytes"
 	"io"
-	"os"
 	"path/filepath"
+
+	"github.com/wayne/vuln_test/internal/config"
 )
 
-func SaveUploadedFile(baseDir, fileName string, src io.Reader) (string, int64, error) {
+func SaveUploadedFile(cfg config.Config, baseDir, fileName string, src io.Reader) (string, int64, error) {
 	target := filepath.Join(baseDir, fileName)
-	if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
-		return "", 0, err
-	}
-	f, err := os.Create(target)
+	data, err := io.ReadAll(src)
 	if err != nil {
 		return "", 0, err
 	}
-	defer f.Close()
-	n, err := io.Copy(f, src)
-	return target, n, err
+	err = WriteBusinessFile(cfg, target, bytes.NewReader(data))
+	return target, int64(len(data)), err
 }

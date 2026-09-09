@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"os"
+	"sync"
 	"time"
 
 	"github.com/wayne/vuln_test/internal/config"
@@ -18,8 +19,9 @@ import (
 )
 
 type Server struct {
-	cfg config.Config
-	db  *sql.DB
+	mu         sync.Mutex
+	cfg        config.Config
+	db         *sql.DB
 	httpServer *http.Server
 	grpcServer *grpc.Server
 	grpcClient *grpcapi.Client
@@ -30,9 +32,25 @@ func NewServer(cfg config.Config) (*Server, error) {
 }
 
 func (s *Server) Run(ctx context.Context) error {
+	if !s.mu.TryLock() {
+		return errors.New("server already in use")
+	}
+	defer s.mu.Unlock()
+	lock, err := runtime.LockDataRoot(s.cfg.DataRoot)
+	if err != nil {
+		return err
+	}
+	defer lock.Close()
+	// 先关闭数据库，再释放目录锁，避免另一个进程在旧连接存活时重置。
+	defer func() {
+		if s.db != nil {
+			s.db.Close()
+			s.db = nil
+		}
+	}()
 	if s.db == nil {
 		if _, err := os.Stat(s.cfg.DBPath); errors.Is(err, os.ErrNotExist) {
-			if err := s.Reset(context.Background()); err != nil {
+			if err := s.reset(); err != nil {
 				return err
 			}
 		} else {
@@ -94,6 +112,25 @@ func (s *Server) Run(ctx context.Context) error {
 
 func (s *Server) Reset(ctx context.Context) error {
 	_ = ctx
+	if !s.mu.TryLock() {
+		return errors.New("stop the server before reset")
+	}
+	defer s.mu.Unlock()
+	lock, err := runtime.LockDataRoot(s.cfg.DataRoot)
+	if err != nil {
+		return err
+	}
+	defer lock.Close()
+	defer func() {
+		if s.db != nil {
+			s.db.Close()
+			s.db = nil
+		}
+	}()
+	return s.reset()
+}
+
+func (s *Server) reset() error {
 	if s.db != nil {
 		_ = s.db.Close()
 		s.db = nil
@@ -122,6 +159,8 @@ func (s *Server) Reset(ctx context.Context) error {
 }
 
 func (s *Server) Close() error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	if s.db != nil {
 		return s.db.Close()
 	}

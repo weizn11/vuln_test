@@ -3,6 +3,7 @@ package integrations
 import (
 	"database/sql"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/wayne/vuln_test/internal/config"
@@ -32,7 +33,7 @@ func RunProbe(db *sql.DB, cfg config.Config, workspaceSlug, requestedBy, targetU
 		EvidenceKey:   jobs.EvidenceKey("probe", "probe-"+time.Now().UTC().Format("20060102150405")+".txt"),
 		Status:        "completed",
 	}
-	if err := runtime.WriteFile(filepath.Join(cfg.DataRoot, probe.EvidenceKey), []byte(body)); err != nil {
+	if err := runtime.WriteBusinessFile(cfg, filepath.Join(cfg.DataRoot, probe.EvidenceKey), strings.NewReader(body)); err != nil {
 		return domain.ProbeRun{}, err
 	}
 	if err := store.CreateProbeRun(db, probe); err != nil {

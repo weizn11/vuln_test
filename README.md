@@ -28,6 +28,9 @@ Atlas Local Docs 是一个本地资料自动化与交付演示仓库。服务以
 
 ## 快速开始
 
+Linux 环境需要安装 `bubblewrap`，用于导入、导出和附件等本地处理步骤的运行隔离；macOS 使用系统自带的
+`sandbox-exec`。
+
 ```sh
 make proto
 make reset

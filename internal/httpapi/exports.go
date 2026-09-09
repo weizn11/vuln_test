@@ -3,10 +3,10 @@ package httpapi
 import (
 	"encoding/json"
 	"net/http"
-	"os"
 	"path/filepath"
 
 	"github.com/wayne/vuln_test/internal/jobs"
+	"github.com/wayne/vuln_test/internal/runtime"
 	"github.com/wayne/vuln_test/internal/store"
 	processingv1 "github.com/wayne/vuln_test/proto/processing/v1"
 )
@@ -14,10 +14,10 @@ import (
 func (e *Env) handleCreateExport(w http.ResponseWriter, r *http.Request, workspaceSlug string) {
 	session := sessionFromContext(r.Context())
 	var req struct {
-		DocumentID  string                 `json:"document_id"`
-		Format      string                 `json:"format"`
-		ProfileName string                 `json:"profile_name"`
-		Parameters  map[string]any         `json:"parameters"`
+		DocumentID  string         `json:"document_id"`
+		Format      string         `json:"format"`
+		ProfileName string         `json:"profile_name"`
+		Parameters  map[string]any `json:"parameters"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		writeError(w, http.StatusBadRequest, "invalid json")
@@ -84,7 +84,7 @@ func (e *Env) handleDownloadExport(w http.ResponseWriter, r *http.Request, works
 		return
 	}
 	target := filepath.Join(e.Config.DataRoot, artifact.StorageKey)
-	content, err := os.ReadFile(target)
+	content, err := runtime.ReadFile(target)
 	if err != nil {
 		writeError(w, http.StatusNotFound, err.Error())
 		return

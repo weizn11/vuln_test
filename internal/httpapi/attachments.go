@@ -4,7 +4,6 @@ import (
 	"crypto/sha1"
 	"encoding/hex"
 	"net/http"
-	"os"
 	"path/filepath"
 	"time"
 
@@ -32,12 +31,12 @@ func (e *Env) handleUploadAttachment(w http.ResponseWriter, r *http.Request, wor
 
 	storageKey := filepath.Join("storage", workspaceSlug, "attachments", header.Filename)
 	target := filepath.Join(e.Config.DataRoot, storageKey)
-	saved, size, err := runtime.SaveUploadedFile(filepath.Dir(target), filepath.Base(target), file)
+	saved, size, err := runtime.SaveUploadedFile(e.Config, filepath.Dir(target), filepath.Base(target), file)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	data, err := os.ReadFile(saved)
+	data, err := runtime.ReadFile(saved)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, err.Error())
 		return
@@ -71,7 +70,7 @@ func (e *Env) handleDownloadAttachment(w http.ResponseWriter, r *http.Request, w
 		writeError(w, http.StatusNotFound, err.Error())
 		return
 	}
-	content, err := os.ReadFile(filepath.Join(e.Config.DataRoot, item.StorageKey))
+	content, err := runtime.ReadFile(filepath.Join(e.Config.DataRoot, item.StorageKey))
 	if err != nil {
 		writeError(w, http.StatusNotFound, err.Error())
 		return

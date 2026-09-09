@@ -3,6 +3,7 @@ package httpapi
 import (
 	"database/sql"
 	"encoding/json"
+	"log"
 	"net/http"
 
 	authsvc "github.com/wayne/vuln_test/internal/auth"
@@ -27,7 +28,8 @@ func (e *Env) handleLogin(w http.ResponseWriter, r *http.Request) {
 			writeUnauthorized(w)
 			return
 		}
-		writeError(w, http.StatusInternalServerError, err.Error())
+		log.Printf("login storage failed: %v", err)
+		writeError(w, http.StatusServiceUnavailable, "session storage unavailable")
 		return
 	}
 	authsvc.SetSessionCookie(w, session.SessionID)

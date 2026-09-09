@@ -1,19 +1,10 @@
 package jobs
 
 import (
-	"os"
-	"path/filepath"
 	"time"
 
 	"github.com/wayne/vuln_test/internal/domain"
 )
-
-func osWriteFile(target string, data []byte) error {
-	if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
-		return err
-	}
-	return os.WriteFile(target, data, 0o644)
-}
 
 func storeNow() string {
 	return time.Now().UTC().Format(time.RFC3339)

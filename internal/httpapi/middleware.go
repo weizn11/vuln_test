@@ -2,6 +2,9 @@ package httpapi
 
 import (
 	"context"
+	"database/sql"
+	"errors"
+	"log"
 	"net/http"
 
 	authsvc "github.com/wayne/vuln_test/internal/auth"
@@ -19,7 +22,12 @@ func (e *Env) requireSession(next http.HandlerFunc) http.HandlerFunc {
 		}
 		session, err := e.Auth.Session(sessionID)
 		if err != nil {
-			writeUnauthorized(w)
+			if errors.Is(err, sql.ErrNoRows) {
+				writeUnauthorized(w)
+			} else {
+				log.Printf("session lookup failed: %v", err)
+				writeError(w, http.StatusServiceUnavailable, "session storage unavailable")
+			}
 			return
 		}
 		next(w, r.WithContext(context.WithValue(r.Context(), sessionContextKey{}, session)))

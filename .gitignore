@@ -10,6 +10,7 @@ Thumbs.db
 var/app.db
 var/app.db-shm
 var/app.db-wal
+var.lock
 var/exports/*
 !var/exports/.gitkeep
 var/storage/*

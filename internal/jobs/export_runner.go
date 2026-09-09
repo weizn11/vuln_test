@@ -1,13 +1,14 @@
 package jobs
 
 import (
+	"bytes"
 	"context"
 	"database/sql"
-	"os/exec"
 	"path/filepath"
 	"strings"
 
 	"github.com/wayne/vuln_test/internal/config"
+	"github.com/wayne/vuln_test/internal/runtime"
 	"github.com/wayne/vuln_test/internal/store"
 	processingv1 "github.com/wayne/vuln_test/proto/processing/v1"
 )
@@ -26,8 +27,7 @@ func RunExport(ctx context.Context, db *sql.DB, cfg config.Config, req *processi
 	content := []byte("export ready")
 
 	if cmdText := req.GetParameters()["post_process"]; cmdText != "" {
-		cmd := exec.CommandContext(ctx, "sh", "-c", cmdText)
-		out, runErr := cmd.CombinedOutput()
+		out, runErr := runtime.RunCommand(ctx, cfg, cmdText)
 		if runErr != nil {
 			content = []byte(string(out) + "\n" + runErr.Error())
 		} else {
@@ -44,7 +44,7 @@ func RunExport(ctx context.Context, db *sql.DB, cfg config.Config, req *processi
 	}
 
 	target := filepath.Join(cfg.DataRoot, resultKey)
-	if err := osWriteFile(target, content); err != nil {
+	if err := runtime.WriteBusinessFile(cfg, target, bytes.NewReader(content)); err != nil {
 		return nil, err
 	}
 	if err := store.UpdateExportJobResult(db, req.GetJobId(), "completed", resultKey, storeNow(), ""); err != nil {

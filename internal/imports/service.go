@@ -1,13 +1,14 @@
 package imports
 
 import (
+	"bytes"
 	"database/sql"
-	"os"
 	"path/filepath"
 	"time"
 
 	"github.com/wayne/vuln_test/internal/config"
 	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/wayne/vuln_test/internal/runtime"
 	"github.com/wayne/vuln_test/internal/store"
 )
 
@@ -28,10 +29,7 @@ func Submit(db *sql.DB, cfg config.Config, workspaceSlug, submittedBy, importKin
 		CreatedAt:   now,
 	}
 	target := filepath.Join(cfg.DataRoot, item.StagingKey)
-	if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
-		return domain.ImportBatch{}, err
-	}
-	if err := os.WriteFile(target, body, 0o644); err != nil {
+	if err := runtime.WriteBusinessFile(cfg, target, bytes.NewReader(body)); err != nil {
 		return domain.ImportBatch{}, err
 	}
 	if err := store.CreateImportBatch(db, item); err != nil {
