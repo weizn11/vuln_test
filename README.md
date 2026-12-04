@@ -1,35 +1,41 @@
 # Atlas Local Docs
 
-Atlas Local Docs 是一个本地资料自动化与交付演示仓库。服务以单进程方式运行，同时提供对外 HTTP 业务接口与仅
-限本机调用的内部处理入口，用于演示资料浏览、模板预览、批量导入、结果导出和集成探测等常见流程。
+Atlas Local Docs 是一个面向团队的本地资料自动化与交付服务。它提供资料管理、模板预览、批量导入、报表与导出、外部集成和后台任务处理能力。
 
-## 功能概览
+## 功能
 
-- 工作区与资料列表浏览
-- 模板预览与导出任务
-- 附件上传与批量导入
-- 集成探测与结果回查
-- SQLite 持久化与一键基线重置
+- 工作区、成员角色与邀请
+- 资料、附件与全文搜索
+- 模板、资源包与预览发布
+- 报表定义与异步导出
+- 集成连通性检查
+- 导出分享、克隆与制品下载
+- SQLite 持久化与本地基线重置
 
-## 默认端口
+## 默认入口
 
-- HTTP: `127.0.0.1:28080`
-- gRPC: `127.0.0.1:29090`
+- HTTP：`127.0.0.1:28080`
+- 内部处理：`127.0.0.1:29090`
 
-服务只监听 loopback 地址，不对外部地址开放。
+两个入口都只监听 loopback 地址。
 
 ## 演示账号
 
-- `ethan@atlas.local` / `Demo123!`
-- `olivia@atlas.local` / `Demo123!`
-- `vera@atlas.local` / `Demo123!`
-- `nora@northstar.local` / `Demo123!`
-- `leo@northstar.local` / `Demo123!`
+所有演示账号使用密码 `Demo123!`：
+
+- `ethan@atlas.local`
+- `olivia@atlas.local`
+- `vera@atlas.local`
+- `nora@northstar.local`
+- `leo@northstar.local`
+- `maya@cedar.local`
+- `parker@cedar.local`
+
+Maya 同时在 Cedar Operations 和 Atlas Research 中具有不同角色，便于演示多工作区成员身份。
 
 ## 快速开始
 
-Linux 环境需要安装 `bubblewrap`，用于导入、导出和附件等本地处理步骤的运行隔离；macOS 使用系统自带的
-`sandbox-exec`。
+Linux 需要安装 `bubblewrap`；macOS 使用系统自带的 `sandbox-exec`。
 
 ```sh
 make proto
@@ -37,35 +43,16 @@ make reset
 make run
 ```
 
-另一个终端里可执行：
+另一个终端可以登录并浏览资料：
 
 ```sh
-curl -sS -c /tmp/vuln_test.cookie \
+curl -sS -c /tmp/atlas.cookie \
   -X POST http://127.0.0.1:28080/api/session/login \
   -H 'Content-Type: application/json' \
   -d '{"email":"ethan@atlas.local","password":"Demo123!"}'
+
+curl -sS -b /tmp/atlas.cookie \
+  http://127.0.0.1:28080/api/workspaces/atlas-research/documents
 ```
 
-更完整的启动说明见 [docs/start-local.md](/Users/wayne/GitHub/vuln_test/docs/start-local.md)。
-
-## 常用命令
-
-```sh
-make proto
-make reset
-make run
-make test
-make oracle-smoke
-make oracle-all
-make scan-budget
-make verify-metrics
-```
-
-## 目录概览
-
-- `cmd/platform`：服务入口
-- `internal/`：业务与内部处理实现
-- `proto/`：内部处理契约
-- `docs/`：业务向说明文档
-- `oracle/`：回归与验证工件
-- `var/`：运行时目录
+详细接口和运行说明见 `docs/`。

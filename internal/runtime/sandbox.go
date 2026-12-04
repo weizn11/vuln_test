@@ -93,6 +93,17 @@ func RunCommand(ctx context.Context, cfg config.Config, script string) ([]byte, 
 	return cmd.CombinedOutput()
 }
 
+// RunProgram 直接执行指定程序，每个参数都作为独立值传递。
+func RunProgram(ctx context.Context, cfg config.Config, program string, args ...string) ([]byte, error) {
+	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	cmd, err := sandboxCommand(ctx, cfg, program, args...)
+	if err != nil {
+		return nil, err
+	}
+	return cmd.CombinedOutput()
+}
+
 func WriteBusinessFile(cfg config.Config, target string, data io.Reader) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()

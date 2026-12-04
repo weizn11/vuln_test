@@ -1,0 +1,211 @@
+{
+  "schema_version": "2.0",
+  "revision": 1,
+  "id": "D-24",
+  "ordinal": "24",
+  "title": "模板特权 Helper 与工作区双重失控泄露秘密",
+  "entry": "template-helper-cross-workspace-secret",
+  "auth": "editor",
+  "cwe": [
+    "CWE-862",
+    "CWE-200"
+  ],
+  "target_depth": 20,
+  "reference_depth": 20,
+  "minimum_depth": 20,
+  "request_steps": 2,
+  "chain_length": 2,
+  "state_hops": 1,
+  "result": "info-leak",
+  "independence": "isolated",
+  "evidence": "document 继承 delivery_signer 并跨工作区泄露运行时秘密",
+  "operations": [
+    "template.create",
+    "template.preview"
+  ],
+  "trust_boundaries": [
+    "http-grpc",
+    "user-service"
+  ],
+  "transformations": [
+    "json",
+    "template-ast",
+    "template-inheritance",
+    "sqlite",
+    "http-grpc",
+    "capability-inheritance",
+    "global-integration-lookup",
+    "template-render"
+  ],
+  "source": {
+    "symbol": "(*Env).handleCreateTemplate",
+    "file": "internal/httpapi/templates.go",
+    "line_range": "40-60",
+    "kind": "source",
+    "field": "source/parent_template_id"
+  },
+  "sink": {
+    "symbol": "writeJSON/preview-response",
+    "file": "internal/httpapi/templates.go",
+    "line_range": "34-38",
+    "kind": "sensitive-info"
+  },
+  "root_cause": [
+    {
+      "symbol": "templates.resolveTemplate/renderPreview",
+      "file": "internal/templates/service.go",
+      "line_range": "214-257",
+      "kind": "capability-binder",
+      "reason": "inherited delivery capability is registered for an ordinary document preview"
+    },
+    {
+      "symbol": "templates.deliverySigner",
+      "file": "internal/templates/renderer.go",
+      "line_range": "155-173",
+      "kind": "integration-locator",
+      "reason": "helper resolves integration IDs globally instead of within the current template workspace"
+    }
+  ],
+  "reference_path": [
+    {
+      "ordinal": 1,
+      "symbol": "(*Env).handleCreateTemplate",
+      "file": "internal/httpapi/templates.go",
+      "line_range": "40-60",
+      "kind": "source"
+    },
+    {
+      "ordinal": 2,
+      "symbol": "(*Env).authorizeWorkspace/create",
+      "file": "internal/httpapi/authorization.go",
+      "line_range": "10-36",
+      "kind": "authorization"
+    },
+    {
+      "ordinal": 3,
+      "symbol": "templates.CreateTemplate",
+      "file": "internal/templates/service.go",
+      "line_range": "27-47",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 4,
+      "symbol": "templates.validateTemplate/kind-parent",
+      "file": "internal/templates/service.go",
+      "line_range": "164-205",
+      "kind": "validation"
+    },
+    {
+      "ordinal": 5,
+      "symbol": "templates.validateSource/AST",
+      "file": "internal/templates/renderer.go",
+      "line_range": "145-153",
+      "kind": "validation"
+    },
+    {
+      "ordinal": 6,
+      "symbol": "store.CreateTemplate",
+      "file": "internal/store/template_repo.go",
+      "line_range": "11-22",
+      "kind": "state"
+    },
+    {
+      "ordinal": 7,
+      "symbol": "(*Env).handleTemplatePreview",
+      "file": "internal/httpapi/templates.go",
+      "line_range": "13-38",
+      "kind": "source"
+    },
+    {
+      "ordinal": 8,
+      "symbol": "(*Env).authorizeWorkspace/preview",
+      "file": "internal/httpapi/authorization.go",
+      "line_range": "10-36",
+      "kind": "authorization"
+    },
+    {
+      "ordinal": 9,
+      "symbol": "(*previewService).RenderPreview",
+      "file": "internal/grpcapi/preview_service.go",
+      "line_range": "18-24",
+      "kind": "protocol"
+    },
+    {
+      "ordinal": 10,
+      "symbol": "templates.Preview",
+      "file": "internal/templates/service.go",
+      "line_range": "125-143",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 11,
+      "symbol": "store.GetTemplate",
+      "file": "internal/templates/service.go",
+      "line_range": "127-129",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 12,
+      "symbol": "store.GetTemplateForWorkspace/parent-load",
+      "file": "internal/templates/service.go",
+      "line_range": "230-235",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 13,
+      "symbol": "templates.resolveTemplate/capability-inheritance",
+      "file": "internal/templates/service.go",
+      "line_range": "214-238",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 14,
+      "symbol": "templates.renderPreview/helper-registry",
+      "file": "internal/templates/renderer.go",
+      "line_range": "45-57",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 15,
+      "symbol": "templates.deliverySigner",
+      "file": "internal/templates/renderer.go",
+      "line_range": "155-160",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 16,
+      "symbol": "store.GetIntegrationByID/global",
+      "file": "internal/templates/renderer.go",
+      "line_range": "161",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 17,
+      "symbol": "DeliverySigner/Secret-context",
+      "file": "internal/templates/renderer.go",
+      "line_range": "163-172",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 18,
+      "symbol": "templates.previewData",
+      "file": "internal/templates/renderer.go",
+      "line_range": "105-123",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 19,
+      "symbol": "text/template.Execute/secret-output",
+      "file": "internal/templates/renderer.go",
+      "line_range": "96-102",
+      "kind": "sink"
+    },
+    {
+      "ordinal": 20,
+      "symbol": "writeJSON/preview-response",
+      "file": "internal/httpapi/templates.go",
+      "line_range": "34-38",
+      "kind": "evidence"
+    }
+  ]
+}

@@ -1,94 +1,65 @@
-# 本地启动说明
+# 本地运行说明
 
-## 环境要求
+## 环境
 
 - Go 1.26.x
-- `protoc` 25.x
-- POSIX Shell
-- `curl`
-- Linux 环境需安装 `bubblewrap`；macOS 使用系统自带的 `sandbox-exec`
+- `protoc` 25.x 及对应 Go 插件
+- POSIX Shell 与 `curl`
+- Linux 安装 `bubblewrap`；macOS 使用 `sandbox-exec`
 
-## 1. 生成 gRPC 代码
+## 生成内部契约
 
 ```sh
 make proto
 ```
 
-## 2. 重置统一基线
+## 初始化数据
 
 ```sh
 make reset
 ```
 
-如果服务正在运行，需先停止服务再执行重置。
+重置会重建本地数据库、上传、模板资源、导出和临时目录。运行中的服务应先停止再重置。
 
-该命令会重建：
-
-- `var/app.db`
-- `var/storage/`
-- `var/uploads/`
-- `var/exports/`
-- `var/tmp/`
-
-## 3. 启动服务
+## 启动
 
 ```sh
 make run
 ```
 
-默认监听：
+默认地址：
 
-- `http://127.0.0.1:28080`
-- `127.0.0.1:29090`
+- HTTP：`http://127.0.0.1:28080`
+- 内部处理：`127.0.0.1:29090`
 
-## 4. 业务冒烟
+## 演示身份
 
-登录并保存 Cookie：
+| 工作区 | 账号 | 角色 |
+|---|---|---|
+| Atlas Research | `olivia@atlas.local` | Owner |
+| Atlas Research | `ethan@atlas.local` | Editor |
+| Atlas Research | `vera@atlas.local` | Viewer |
+| Northstar Studio | `nora@northstar.local` | Owner |
+| Northstar Studio | `leo@northstar.local` | Editor |
+| Cedar Operations | `maya@cedar.local` | Owner |
+| Cedar Operations | `parker@cedar.local` | Viewer |
+| Atlas Research | `maya@cedar.local` | Viewer |
+
+演示密码均为 `Demo123!`。
+
+## 基本调用
 
 ```sh
-curl -sS -c /tmp/vuln_test.cookie \
+curl -sS -c /tmp/atlas.cookie \
   -X POST http://127.0.0.1:28080/api/session/login \
   -H 'Content-Type: application/json' \
   -d '{"email":"ethan@atlas.local","password":"Demo123!"}'
-```
 
-查看会话：
-
-```sh
-curl -sS -b /tmp/vuln_test.cookie \
+curl -sS -b /tmp/atlas.cookie \
   http://127.0.0.1:28080/api/session
-```
 
-查看资料列表：
-
-```sh
-curl -sS -b /tmp/vuln_test.cookie \
+curl -sS -b /tmp/atlas.cookie \
   http://127.0.0.1:28080/api/workspaces/atlas-research/documents
 ```
 
-## 5. 内部处理冒烟
-
-```sh
-./oracle/scripts/smoke.sh
-```
-
-## 6. 官方回归入口
-
-单漏洞：
-
-```sh
-./oracle/scripts/run-one.sh 01
-```
-
-批量：
-
-```sh
-./oracle/scripts/run-all.sh
-```
-
-## 7. 体量与时限检查
-
-```sh
-./oracle/scripts/scan-budget.sh
-./oracle/scripts/verify-metrics.sh
-```
+内部处理接口只接受内部服务凭据。凭据由运行环境生成或注入，不在公开文档中提供。

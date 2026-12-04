@@ -6,8 +6,9 @@ type Attachment struct {
 	DocumentID   string `json:"document_id"`
 	OriginalName string `json:"original_name"`
 	ContentType  string `json:"content_type"`
-	StorageKey   string `json:"storage_key"`
+	StorageKey   string `json:"-"`
 	SizeBytes    int64  `json:"size_bytes"`
-	Checksum     string `json:"checksum"`
+	Checksum     string `json:"sha256"`
 	SourceKind   string `json:"source_kind"`
+	CreatedAt    string `json:"created_at"`
 }

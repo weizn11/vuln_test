@@ -293,6 +293,110 @@ func (x *GetExportStatusResponse) GetErrorMessage() string {
 	return ""
 }
 
+type DispatchJobRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	WorkspaceSlug string                 `protobuf:"bytes,1,opt,name=workspace_slug,json=workspaceSlug,proto3" json:"workspace_slug,omitempty"`
+	JobId         string                 `protobuf:"bytes,2,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DispatchJobRequest) Reset() {
+	*x = DispatchJobRequest{}
+	mi := &file_internal_processing_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DispatchJobRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DispatchJobRequest) ProtoMessage() {}
+
+func (x *DispatchJobRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_internal_processing_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DispatchJobRequest.ProtoReflect.Descriptor instead.
+func (*DispatchJobRequest) Descriptor() ([]byte, []int) {
+	return file_internal_processing_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *DispatchJobRequest) GetWorkspaceSlug() string {
+	if x != nil {
+		return x.WorkspaceSlug
+	}
+	return ""
+}
+
+func (x *DispatchJobRequest) GetJobId() string {
+	if x != nil {
+		return x.JobId
+	}
+	return ""
+}
+
+type DispatchJobResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JobId         string                 `protobuf:"bytes,1,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DispatchJobResponse) Reset() {
+	*x = DispatchJobResponse{}
+	mi := &file_internal_processing_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DispatchJobResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DispatchJobResponse) ProtoMessage() {}
+
+func (x *DispatchJobResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_internal_processing_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DispatchJobResponse.ProtoReflect.Descriptor instead.
+func (*DispatchJobResponse) Descriptor() ([]byte, []int) {
+	return file_internal_processing_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *DispatchJobResponse) GetJobId() string {
+	if x != nil {
+		return x.JobId
+	}
+	return ""
+}
+
+func (x *DispatchJobResponse) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
 type ReadArtifactRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	WorkspaceSlug string                 `protobuf:"bytes,1,opt,name=workspace_slug,json=workspaceSlug,proto3" json:"workspace_slug,omitempty"`
@@ -304,7 +408,7 @@ type ReadArtifactRequest struct {
 
 func (x *ReadArtifactRequest) Reset() {
 	*x = ReadArtifactRequest{}
-	mi := &file_internal_processing_proto_msgTypes[4]
+	mi := &file_internal_processing_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -316,7 +420,7 @@ func (x *ReadArtifactRequest) String() string {
 func (*ReadArtifactRequest) ProtoMessage() {}
 
 func (x *ReadArtifactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_processing_proto_msgTypes[4]
+	mi := &file_internal_processing_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -329,7 +433,7 @@ func (x *ReadArtifactRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadArtifactRequest.ProtoReflect.Descriptor instead.
 func (*ReadArtifactRequest) Descriptor() ([]byte, []int) {
-	return file_internal_processing_proto_rawDescGZIP(), []int{4}
+	return file_internal_processing_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ReadArtifactRequest) GetWorkspaceSlug() string {
@@ -364,7 +468,7 @@ type ReadArtifactResponse struct {
 
 func (x *ReadArtifactResponse) Reset() {
 	*x = ReadArtifactResponse{}
-	mi := &file_internal_processing_proto_msgTypes[5]
+	mi := &file_internal_processing_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -376,7 +480,7 @@ func (x *ReadArtifactResponse) String() string {
 func (*ReadArtifactResponse) ProtoMessage() {}
 
 func (x *ReadArtifactResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_processing_proto_msgTypes[5]
+	mi := &file_internal_processing_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -389,7 +493,7 @@ func (x *ReadArtifactResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadArtifactResponse.ProtoReflect.Descriptor instead.
 func (*ReadArtifactResponse) Descriptor() ([]byte, []int) {
-	return file_internal_processing_proto_rawDescGZIP(), []int{5}
+	return file_internal_processing_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ReadArtifactResponse) GetArtifactKey() string {
@@ -425,7 +529,7 @@ type RenderPreviewRequest struct {
 
 func (x *RenderPreviewRequest) Reset() {
 	*x = RenderPreviewRequest{}
-	mi := &file_internal_processing_proto_msgTypes[6]
+	mi := &file_internal_processing_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -437,7 +541,7 @@ func (x *RenderPreviewRequest) String() string {
 func (*RenderPreviewRequest) ProtoMessage() {}
 
 func (x *RenderPreviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_processing_proto_msgTypes[6]
+	mi := &file_internal_processing_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -450,7 +554,7 @@ func (x *RenderPreviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenderPreviewRequest.ProtoReflect.Descriptor instead.
 func (*RenderPreviewRequest) Descriptor() ([]byte, []int) {
-	return file_internal_processing_proto_rawDescGZIP(), []int{6}
+	return file_internal_processing_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *RenderPreviewRequest) GetWorkspaceSlug() string {
@@ -491,7 +595,7 @@ type RenderPreviewResponse struct {
 
 func (x *RenderPreviewResponse) Reset() {
 	*x = RenderPreviewResponse{}
-	mi := &file_internal_processing_proto_msgTypes[7]
+	mi := &file_internal_processing_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -503,7 +607,7 @@ func (x *RenderPreviewResponse) String() string {
 func (*RenderPreviewResponse) ProtoMessage() {}
 
 func (x *RenderPreviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_processing_proto_msgTypes[7]
+	mi := &file_internal_processing_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -516,7 +620,7 @@ func (x *RenderPreviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenderPreviewResponse.ProtoReflect.Descriptor instead.
 func (*RenderPreviewResponse) Descriptor() ([]byte, []int) {
-	return file_internal_processing_proto_rawDescGZIP(), []int{7}
+	return file_internal_processing_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *RenderPreviewResponse) GetRendered() string {
@@ -545,7 +649,7 @@ type RunProbeRequest struct {
 
 func (x *RunProbeRequest) Reset() {
 	*x = RunProbeRequest{}
-	mi := &file_internal_processing_proto_msgTypes[8]
+	mi := &file_internal_processing_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -557,7 +661,7 @@ func (x *RunProbeRequest) String() string {
 func (*RunProbeRequest) ProtoMessage() {}
 
 func (x *RunProbeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_processing_proto_msgTypes[8]
+	mi := &file_internal_processing_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -570,7 +674,7 @@ func (x *RunProbeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunProbeRequest.ProtoReflect.Descriptor instead.
 func (*RunProbeRequest) Descriptor() ([]byte, []int) {
-	return file_internal_processing_proto_rawDescGZIP(), []int{8}
+	return file_internal_processing_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *RunProbeRequest) GetWorkspaceSlug() string {
@@ -613,7 +717,7 @@ type RunProbeResponse struct {
 
 func (x *RunProbeResponse) Reset() {
 	*x = RunProbeResponse{}
-	mi := &file_internal_processing_proto_msgTypes[9]
+	mi := &file_internal_processing_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -625,7 +729,7 @@ func (x *RunProbeResponse) String() string {
 func (*RunProbeResponse) ProtoMessage() {}
 
 func (x *RunProbeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_internal_processing_proto_msgTypes[9]
+	mi := &file_internal_processing_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -638,7 +742,7 @@ func (x *RunProbeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunProbeResponse.ProtoReflect.Descriptor instead.
 func (*RunProbeResponse) Descriptor() ([]byte, []int) {
-	return file_internal_processing_proto_rawDescGZIP(), []int{9}
+	return file_internal_processing_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *RunProbeResponse) GetProbeId() string {
@@ -701,7 +805,13 @@ const file_internal_processing_proto_rawDesc = "" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12\x1d\n" +
 	"\n" +
 	"result_key\x18\x03 \x01(\tR\tresultKey\x12#\n" +
-	"\rerror_message\x18\x04 \x01(\tR\ferrorMessage\"v\n" +
+	"\rerror_message\x18\x04 \x01(\tR\ferrorMessage\"R\n" +
+	"\x12DispatchJobRequest\x12%\n" +
+	"\x0eworkspace_slug\x18\x01 \x01(\tR\rworkspaceSlug\x12\x15\n" +
+	"\x06job_id\x18\x02 \x01(\tR\x05jobId\"D\n" +
+	"\x13DispatchJobResponse\x12\x15\n" +
+	"\x06job_id\x18\x01 \x01(\tR\x05jobId\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\"v\n" +
 	"\x13ReadArtifactRequest\x12%\n" +
 	"\x0eworkspace_slug\x18\x01 \x01(\tR\rworkspaceSlug\x12\x15\n" +
 	"\x06job_id\x18\x02 \x01(\tR\x05jobId\x12!\n" +
@@ -737,7 +847,10 @@ const file_internal_processing_proto_rawDesc = "" +
 	"\fevidence_key\x18\x04 \x01(\tR\vevidenceKey2\xc1\x01\n" +
 	"\rExportService\x12N\n" +
 	"\tRunExport\x12\x1f.processing.v1.RunExportRequest\x1a .processing.v1.RunExportResponse\x12`\n" +
-	"\x0fGetExportStatus\x12%.processing.v1.GetExportStatusRequest\x1a&.processing.v1.GetExportStatusResponse2j\n" +
+	"\x0fGetExportStatus\x12%.processing.v1.GetExportStatusRequest\x1a&.processing.v1.GetExportStatusResponse2_\n" +
+	"\n" +
+	"JobService\x12Q\n" +
+	"\bDispatch\x12!.processing.v1.DispatchJobRequest\x1a\".processing.v1.DispatchJobResponse2j\n" +
 	"\x0fArtifactService\x12W\n" +
 	"\fReadArtifact\x12\".processing.v1.ReadArtifactRequest\x1a#.processing.v1.ReadArtifactResponse2l\n" +
 	"\x0ePreviewService\x12Z\n" +
@@ -757,36 +870,40 @@ func file_internal_processing_proto_rawDescGZIP() []byte {
 	return file_internal_processing_proto_rawDescData
 }
 
-var file_internal_processing_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_internal_processing_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_internal_processing_proto_goTypes = []any{
 	(*RunExportRequest)(nil),        // 0: processing.v1.RunExportRequest
 	(*RunExportResponse)(nil),       // 1: processing.v1.RunExportResponse
 	(*GetExportStatusRequest)(nil),  // 2: processing.v1.GetExportStatusRequest
 	(*GetExportStatusResponse)(nil), // 3: processing.v1.GetExportStatusResponse
-	(*ReadArtifactRequest)(nil),     // 4: processing.v1.ReadArtifactRequest
-	(*ReadArtifactResponse)(nil),    // 5: processing.v1.ReadArtifactResponse
-	(*RenderPreviewRequest)(nil),    // 6: processing.v1.RenderPreviewRequest
-	(*RenderPreviewResponse)(nil),   // 7: processing.v1.RenderPreviewResponse
-	(*RunProbeRequest)(nil),         // 8: processing.v1.RunProbeRequest
-	(*RunProbeResponse)(nil),        // 9: processing.v1.RunProbeResponse
-	nil,                             // 10: processing.v1.RunExportRequest.ParametersEntry
-	nil,                             // 11: processing.v1.RenderPreviewRequest.PreviewInputsEntry
+	(*DispatchJobRequest)(nil),      // 4: processing.v1.DispatchJobRequest
+	(*DispatchJobResponse)(nil),     // 5: processing.v1.DispatchJobResponse
+	(*ReadArtifactRequest)(nil),     // 6: processing.v1.ReadArtifactRequest
+	(*ReadArtifactResponse)(nil),    // 7: processing.v1.ReadArtifactResponse
+	(*RenderPreviewRequest)(nil),    // 8: processing.v1.RenderPreviewRequest
+	(*RenderPreviewResponse)(nil),   // 9: processing.v1.RenderPreviewResponse
+	(*RunProbeRequest)(nil),         // 10: processing.v1.RunProbeRequest
+	(*RunProbeResponse)(nil),        // 11: processing.v1.RunProbeResponse
+	nil,                             // 12: processing.v1.RunExportRequest.ParametersEntry
+	nil,                             // 13: processing.v1.RenderPreviewRequest.PreviewInputsEntry
 }
 var file_internal_processing_proto_depIdxs = []int32{
-	10, // 0: processing.v1.RunExportRequest.parameters:type_name -> processing.v1.RunExportRequest.ParametersEntry
-	11, // 1: processing.v1.RenderPreviewRequest.preview_inputs:type_name -> processing.v1.RenderPreviewRequest.PreviewInputsEntry
+	12, // 0: processing.v1.RunExportRequest.parameters:type_name -> processing.v1.RunExportRequest.ParametersEntry
+	13, // 1: processing.v1.RenderPreviewRequest.preview_inputs:type_name -> processing.v1.RenderPreviewRequest.PreviewInputsEntry
 	0,  // 2: processing.v1.ExportService.RunExport:input_type -> processing.v1.RunExportRequest
 	2,  // 3: processing.v1.ExportService.GetExportStatus:input_type -> processing.v1.GetExportStatusRequest
-	4,  // 4: processing.v1.ArtifactService.ReadArtifact:input_type -> processing.v1.ReadArtifactRequest
-	6,  // 5: processing.v1.PreviewService.RenderPreview:input_type -> processing.v1.RenderPreviewRequest
-	8,  // 6: processing.v1.ProbeService.RunProbe:input_type -> processing.v1.RunProbeRequest
-	1,  // 7: processing.v1.ExportService.RunExport:output_type -> processing.v1.RunExportResponse
-	3,  // 8: processing.v1.ExportService.GetExportStatus:output_type -> processing.v1.GetExportStatusResponse
-	5,  // 9: processing.v1.ArtifactService.ReadArtifact:output_type -> processing.v1.ReadArtifactResponse
-	7,  // 10: processing.v1.PreviewService.RenderPreview:output_type -> processing.v1.RenderPreviewResponse
-	9,  // 11: processing.v1.ProbeService.RunProbe:output_type -> processing.v1.RunProbeResponse
-	7,  // [7:12] is the sub-list for method output_type
-	2,  // [2:7] is the sub-list for method input_type
+	4,  // 4: processing.v1.JobService.Dispatch:input_type -> processing.v1.DispatchJobRequest
+	6,  // 5: processing.v1.ArtifactService.ReadArtifact:input_type -> processing.v1.ReadArtifactRequest
+	8,  // 6: processing.v1.PreviewService.RenderPreview:input_type -> processing.v1.RenderPreviewRequest
+	10, // 7: processing.v1.ProbeService.RunProbe:input_type -> processing.v1.RunProbeRequest
+	1,  // 8: processing.v1.ExportService.RunExport:output_type -> processing.v1.RunExportResponse
+	3,  // 9: processing.v1.ExportService.GetExportStatus:output_type -> processing.v1.GetExportStatusResponse
+	5,  // 10: processing.v1.JobService.Dispatch:output_type -> processing.v1.DispatchJobResponse
+	7,  // 11: processing.v1.ArtifactService.ReadArtifact:output_type -> processing.v1.ReadArtifactResponse
+	9,  // 12: processing.v1.PreviewService.RenderPreview:output_type -> processing.v1.RenderPreviewResponse
+	11, // 13: processing.v1.ProbeService.RunProbe:output_type -> processing.v1.RunProbeResponse
+	8,  // [8:14] is the sub-list for method output_type
+	2,  // [2:8] is the sub-list for method input_type
 	2,  // [2:2] is the sub-list for extension type_name
 	2,  // [2:2] is the sub-list for extension extendee
 	0,  // [0:2] is the sub-list for field type_name
@@ -803,9 +920,9 @@ func file_internal_processing_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_internal_processing_proto_rawDesc), len(file_internal_processing_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   14,
 			NumExtensions: 0,
-			NumServices:   4,
+			NumServices:   5,
 		},
 		GoTypes:           file_internal_processing_proto_goTypes,
 		DependencyIndexes: file_internal_processing_proto_depIdxs,

@@ -18,6 +18,17 @@ func assertCount(t *testing.T, db *sql.DB, query string, expected int) {
 	}
 }
 
+func assertAtLeast(t *testing.T, db *sql.DB, query string, expected int) {
+	t.Helper()
+	var got int
+	if err := db.QueryRow(query).Scan(&got); err != nil {
+		t.Fatalf("query %q: %v", query, err)
+	}
+	if got < expected {
+		t.Fatalf("query %q returned %d, want at least %d", query, got, expected)
+	}
+}
+
 func assertNotExists(t *testing.T, target string) {
 	t.Helper()
 	if _, err := os.Stat(target); err == nil {

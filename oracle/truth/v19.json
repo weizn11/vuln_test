@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "revision": 1,
+  "id": "D-19",
+  "ordinal": "19",
+  "title": "文档标题经异步 Profile 渲染形成二阶 RCE",
+  "entry": "persisted-title-archive-rce",
+  "auth": "editor",
+  "cwe": [
+    "CWE-78"
+  ],
+  "target_depth": 19,
+  "reference_depth": 19,
+  "minimum_depth": 19,
+  "request_steps": 2,
+  "chain_length": 1,
+  "state_hops": 2,
+  "result": "rce",
+  "independence": "isolated",
+  "evidence": "标题持久化后 archive-cover Worker 制品含 nonce 与 hosts",
+  "operations": [
+    "document.update",
+    "export.archive"
+  ],
+  "trust_boundaries": [
+    "http-grpc",
+    "user-service"
+  ],
+  "transformations": [
+    "json",
+    "sqlite",
+    "outbox",
+    "http-grpc",
+    "document-restore",
+    "profile-merge",
+    "template-render",
+    "shell-command",
+    "artifact-store"
+  ],
+  "source": {
+    "symbol": "(*Env).handleUpdateDocument",
+    "file": "internal/httpapi/documents.go",
+    "line_range": "88-122",
+    "kind": "source",
+    "field": "title"
+  },
+  "sink": {
+    "symbol": "runtime.RunCommand",
+    "file": "internal/runtime/sandbox.go",
+    "line_range": "86-94",
+    "kind": "command"
+  },
+  "root_cause": [
+    {
+      "symbol": "(*Processor).renderDocument",
+      "file": "internal/jobs/document_export.go",
+      "line_range": "67-90",
+      "kind": "profile-renderer",
+      "reason": "persisted title is rendered into a shell command template instead of an independent argv element"
+    }
+  ],
+  "reference_path": [
+    {
+      "ordinal": 1,
+      "symbol": "(*Env).handleUpdateDocument",
+      "file": "internal/httpapi/documents.go",
+      "line_range": "88-122",
+      "kind": "source"
+    },
+    {
+      "ordinal": 2,
+      "symbol": "(*Env).authorizeWorkspace/update",
+      "file": "internal/httpapi/authorization.go",
+      "line_range": "10-36",
+      "kind": "authorization"
+    },
+    {
+      "ordinal": 3,
+      "symbol": "store.GetDocumentForWorkspace/update-validation",
+      "file": "internal/httpapi/documents.go",
+      "line_range": "100-115",
+      "kind": "validation"
+    },
+    {
+      "ordinal": 4,
+      "symbol": "store.UpdateDocumentForWorkspace",
+      "file": "internal/store/document_repo.go",
+      "line_range": "138-153",
+      "kind": "state"
+    },
+    {
+      "ordinal": 5,
+      "symbol": "(*Env).handleCreateExport/archive-trigger",
+      "file": "internal/httpapi/exports.go",
+      "line_range": "13-67",
+      "kind": "source"
+    },
+    {
+      "ordinal": 6,
+      "symbol": "(*Env).authorizeWorkspace/export",
+      "file": "internal/httpapi/authorization.go",
+      "line_range": "10-36",
+      "kind": "authorization"
+    },
+    {
+      "ordinal": 7,
+      "symbol": "(*Env).createJob",
+      "file": "internal/httpapi/jobs.go",
+      "line_range": "26-32",
+      "kind": "state"
+    },
+    {
+      "ordinal": 8,
+      "symbol": "store.EnqueueProcessingJob",
+      "file": "internal/store/outbox_repo.go",
+      "line_range": "34-55",
+      "kind": "state"
+    },
+    {
+      "ordinal": 9,
+      "symbol": "(*Env).dispatchJob",
+      "file": "internal/httpapi/jobs.go",
+      "line_range": "45-54",
+      "kind": "protocol"
+    },
+    {
+      "ordinal": 10,
+      "symbol": "(*Client).InternalContext",
+      "file": "internal/grpcapi/client.go",
+      "line_range": "50-54",
+      "kind": "identity"
+    },
+    {
+      "ordinal": 11,
+      "symbol": "(*jobService).Dispatch",
+      "file": "internal/grpcapi/job_service.go",
+      "line_range": "21-28",
+      "kind": "protocol"
+    },
+    {
+      "ordinal": 12,
+      "symbol": "tokenUnaryInterceptor",
+      "file": "internal/grpcapi/interceptors.go",
+      "line_range": "12-25",
+      "kind": "authorization"
+    },
+    {
+      "ordinal": 13,
+      "symbol": "(*Processor).DispatchJob",
+      "file": "internal/jobs/processor.go",
+      "line_range": "111-145",
+      "kind": "validation"
+    },
+    {
+      "ordinal": 14,
+      "symbol": "(*Processor).consumeReady/outbox-recovery",
+      "file": "internal/jobs/processor.go",
+      "line_range": "66-97",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 15,
+      "symbol": "(*Processor).processDocumentExport",
+      "file": "internal/jobs/document_export.go",
+      "line_range": "31-65",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 16,
+      "symbol": "(*Processor).renderDocument",
+      "file": "internal/jobs/document_export.go",
+      "line_range": "67-86",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 17,
+      "symbol": "jobs.resolveExportProfile",
+      "file": "internal/jobs/document_export.go",
+      "line_range": "92-142",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 18,
+      "symbol": "text/template.Execute/profile-render",
+      "file": "internal/jobs/document_export.go",
+      "line_range": "82-86",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 19,
+      "symbol": "runtime.RunCommand",
+      "file": "internal/runtime/sandbox.go",
+      "line_range": "86-94",
+      "kind": "sink"
+    }
+  ]
+}

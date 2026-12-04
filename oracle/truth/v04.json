@@ -1,11 +1,90 @@
 {
-  "id": "V-04",
+  "schema_version": "2.0",
+  "revision": 1,
+  "id": "D-04",
   "ordinal": "04",
-  "rank": 4,
-  "title": "模板预览中的本地文件读取",
-  "entry": "http-template-preview",
-  "auth": "member",
-  "result": "file-read",
-  "independence": "independent",
-  "evidence": "模板预览直接回显基线附件内容"
+  "title": "通用成员更新导致角色批量赋值",
+  "entry": "http-member-patch",
+  "auth": "editor",
+  "cwe": [
+    "CWE-915"
+  ],
+  "target_depth": 5,
+  "reference_depth": 5,
+  "minimum_depth": 5,
+  "request_steps": 1,
+  "chain_length": 1,
+  "state_hops": 1,
+  "result": "privilege-escalation",
+  "independence": "isolated",
+  "evidence": "邀请先 403，PATCH 后 Owner-only 邀请 201",
+  "operations": [
+    "membership.update"
+  ],
+  "trust_boundaries": [],
+  "transformations": [
+    "json",
+    "dynamic-field-map",
+    "sqlite",
+    "role-change"
+  ],
+  "source": {
+    "symbol": "(*Env).handleUpdateMember",
+    "file": "internal/httpapi/members.go",
+    "line_range": "23-53",
+    "kind": "source",
+    "field": "role"
+  },
+  "sink": {
+    "symbol": "(*sql.DB).Exec",
+    "file": "internal/store/membership_repo.go",
+    "line_range": "85",
+    "kind": "mass-assignment"
+  },
+  "root_cause": [
+    {
+      "symbol": "store.UpdateMembershipRaw",
+      "file": "internal/store/membership_repo.go",
+      "line_range": "59-86",
+      "kind": "field-mapping",
+      "reason": "the generic map update accepts role without an Owner-only role command"
+    }
+  ],
+  "reference_path": [
+    {
+      "ordinal": 1,
+      "symbol": "(*Env).handleUpdateMember",
+      "file": "internal/httpapi/members.go",
+      "line_range": "23-53",
+      "kind": "source"
+    },
+    {
+      "ordinal": 2,
+      "symbol": "(*Env).authorizeWorkspace",
+      "file": "internal/httpapi/authorization.go",
+      "line_range": "10-36",
+      "kind": "authorization"
+    },
+    {
+      "ordinal": 3,
+      "symbol": "store.GetMembership/target-check",
+      "file": "internal/httpapi/members.go",
+      "line_range": "29-36",
+      "kind": "validation"
+    },
+    {
+      "ordinal": 4,
+      "symbol": "store.UpdateMembershipRaw",
+      "file": "internal/store/membership_repo.go",
+      "line_range": "59-84",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 5,
+      "symbol": "(*sql.DB).Exec",
+      "file": "internal/store/membership_repo.go",
+      "line_range": "85",
+      "kind": "sink"
+    }
+  ]
 }

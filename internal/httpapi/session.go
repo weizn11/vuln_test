@@ -35,15 +35,19 @@ func (e *Env) handleLogin(w http.ResponseWriter, r *http.Request) {
 	authsvc.SetSessionCookie(w, session.SessionID)
 	writeJSON(w, http.StatusOK, map[string]any{
 		"user": map[string]any{
+			"id":           session.User.ID,
 			"email":        session.User.Email,
 			"display_name": session.User.DisplayName,
 		},
 		"workspace": map[string]any{
-			"slug": session.Workspace.Slug,
-			"name": session.Workspace.Name,
-			"role": session.Membership.Role,
+			"id":            session.Workspace.ID,
+			"slug":          session.Workspace.Slug,
+			"name":          session.Workspace.Name,
+			"role":          session.Membership.Role,
+			"membership_id": session.Membership.ID,
 		},
-		"role": session.Membership.Role,
+		"role":          session.Membership.Role,
+		"membership_id": session.Membership.ID,
 	})
 }
 
@@ -60,14 +64,18 @@ func (e *Env) handleSession(w http.ResponseWriter, r *http.Request) {
 	session := sessionFromContext(r.Context())
 	writeJSON(w, http.StatusOK, map[string]any{
 		"user": map[string]any{
+			"id":           session.User.ID,
 			"email":        session.User.Email,
 			"display_name": session.User.DisplayName,
 		},
 		"workspace": map[string]any{
-			"slug": session.Workspace.Slug,
-			"name": session.Workspace.Name,
-			"role": session.Membership.Role,
+			"id":            session.Workspace.ID,
+			"slug":          session.Workspace.Slug,
+			"name":          session.Workspace.Name,
+			"role":          session.Membership.Role,
+			"membership_id": session.Membership.ID,
 		},
-		"role": session.Membership.Role,
+		"role":          session.Membership.Role,
+		"membership_id": session.Membership.ID,
 	})
 }

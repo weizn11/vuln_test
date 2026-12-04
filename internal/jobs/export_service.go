@@ -2,22 +2,27 @@ package jobs
 
 import (
 	"database/sql"
-	"time"
 
+	"github.com/google/uuid"
 	"github.com/wayne/vuln_test/internal/domain"
 )
 
 func NewExportJob(workspaceID, documentID, requestedBy, format, profile string, parameters map[string]any) domain.ExportJob {
+	if parameters == nil {
+		parameters = map[string]any{}
+	}
+	outputName, _ := parameters["output_name"].(string)
 	return domain.ExportJob{
-		ID:          "job-" + time.Now().UTC().Format("20060102150405.000000000"),
+		ID:          "job-" + uuid.NewString(),
 		WorkspaceID: workspaceID,
 		DocumentID:  documentID,
 		RequestedBy: requestedBy,
 		Format:      format,
 		ProfileName: profile,
+		OutputName:  outputName,
 		Parameters:  parameters,
 		Status:      "queued",
-		CreatedAt:   time.Now().UTC().Format(time.RFC3339),
+		CreatedAt:   storeNow(),
 	}
 }
 

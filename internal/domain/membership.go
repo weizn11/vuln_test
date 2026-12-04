@@ -5,6 +5,7 @@ type Membership struct {
 	WorkspaceID     string         `json:"workspace_id"`
 	UserID          string         `json:"user_id"`
 	Role            string         `json:"role"`
+	RoleVersion     int            `json:"role_version"`
 	Profile         map[string]any `json:"profile"`
 	Status          string         `json:"status"`
 	Title           string         `json:"title"`

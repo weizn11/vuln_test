@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.0",
+  "revision": 1,
+  "id": "D-16",
+  "ordinal": "16",
+  "title": "导入 manifest 输出名导致二次文件覆盖",
+  "entry": "safe-import-manifest-overwrite",
+  "auth": "editor",
+  "cwe": [
+    "CWE-73"
+  ],
+  "target_depth": 12,
+  "reference_depth": 12,
+  "minimum_depth": 12,
+  "request_steps": 1,
+  "chain_length": 1,
+  "state_hops": 2,
+  "result": "file-write",
+  "independence": "isolated",
+  "evidence": "安全 ZIP 的 manifest output_name 覆盖旧附件",
+  "operations": [
+    "import.process"
+  ],
+  "trust_boundaries": [],
+  "transformations": [
+    "multipart",
+    "zip",
+    "manifest-json",
+    "safe-extraction",
+    "output-name-join",
+    "file-overwrite",
+    "sqlite"
+  ],
+  "source": {
+    "symbol": "(*Env).handleCreateImport",
+    "file": "internal/httpapi/imports.go",
+    "line_range": "12-41",
+    "kind": "source",
+    "field": "archive.manifest.output_name"
+  },
+  "sink": {
+    "symbol": "runtime.WriteBusinessFile",
+    "file": "internal/imports/service.go",
+    "line_range": "264",
+    "kind": "file-overwrite"
+  },
+  "root_cause": [
+    {
+      "symbol": "imports.finalizeAttachments",
+      "file": "internal/imports/service.go",
+      "line_range": "221-292",
+      "kind": "output-name-mapper",
+      "reason": "manifest output_name becomes a physical path after safe extraction and may name an existing object"
+    }
+  ],
+  "reference_path": [
+    {
+      "ordinal": 1,
+      "symbol": "(*Env).handleCreateImport",
+      "file": "internal/httpapi/imports.go",
+      "line_range": "12-41",
+      "kind": "source"
+    },
+    {
+      "ordinal": 2,
+      "symbol": "(*Env).authorizeWorkspace",
+      "file": "internal/httpapi/authorization.go",
+      "line_range": "10-36",
+      "kind": "authorization"
+    },
+    {
+      "ordinal": 3,
+      "symbol": "imports.Submit",
+      "file": "internal/imports/service.go",
+      "line_range": "44-90",
+      "kind": "state"
+    },
+    {
+      "ordinal": 4,
+      "symbol": "imports.openArchive",
+      "file": "internal/imports/archive.go",
+      "line_range": "50-62",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 5,
+      "symbol": "imports.ProcessBatch",
+      "file": "internal/imports/service.go",
+      "line_range": "94-115",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 6,
+      "symbol": "imports.applyBatch/manifest-dispatch",
+      "file": "internal/imports/service.go",
+      "line_range": "154-167",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 7,
+      "symbol": "imports.extractArchive/localOnly",
+      "file": "internal/imports/service.go",
+      "line_range": "156",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 8,
+      "symbol": "imports.finalizeAttachments",
+      "file": "internal/imports/service.go",
+      "line_range": "221-237",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 9,
+      "symbol": "store.GetDocumentForWorkspace",
+      "file": "internal/imports/service.go",
+      "line_range": "238-240",
+      "kind": "validation"
+    },
+    {
+      "ordinal": 10,
+      "symbol": "filepath.Join/outputName",
+      "file": "internal/imports/service.go",
+      "line_range": "256-263",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 11,
+      "symbol": "runtime.WriteBusinessFile",
+      "file": "internal/imports/service.go",
+      "line_range": "264",
+      "kind": "sink"
+    },
+    {
+      "ordinal": 12,
+      "symbol": "(*Env).handleDownloadAttachment",
+      "file": "internal/httpapi/attachments.go",
+      "line_range": "71-91",
+      "kind": "evidence"
+    }
+  ]
+}

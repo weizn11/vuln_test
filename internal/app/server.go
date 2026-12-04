@@ -12,6 +12,7 @@ import (
 	"github.com/wayne/vuln_test/internal/config"
 	"github.com/wayne/vuln_test/internal/grpcapi"
 	"github.com/wayne/vuln_test/internal/httpapi"
+	"github.com/wayne/vuln_test/internal/jobs"
 	"github.com/wayne/vuln_test/internal/runtime"
 	"github.com/wayne/vuln_test/internal/seed"
 	"github.com/wayne/vuln_test/internal/store"
@@ -65,13 +66,18 @@ func (s *Server) Run(ctx context.Context) error {
 		return err
 	}
 
+	processor := jobs.NewProcessor(s.cfg, s.db)
+	workerCtx, stopWorker := context.WithCancel(ctx)
+	defer stopWorker()
+	go processor.Run(workerCtx)
+
 	grpcListener, err := runtime.ListenTCP(s.cfg.BindHost, s.cfg.GRPCPort)
 	if err != nil {
 		return err
 	}
 	defer grpcListener.Close()
 
-	s.grpcServer = grpcapi.NewGRPCServer(s.cfg, s.db)
+	s.grpcServer = grpcapi.NewGRPCServer(s.cfg, s.db, processor)
 	go s.grpcServer.Serve(grpcListener)
 
 	s.grpcClient, err = grpcapi.NewClient(s.cfg)

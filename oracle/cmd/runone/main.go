@@ -10,7 +10,7 @@ import (
 
 func main() {
 	if len(os.Args) != 2 {
-		fmt.Fprintln(os.Stderr, "usage: runone <01-10>")
+		fmt.Fprintln(os.Stderr, "usage: runone <01-24>")
 		os.Exit(2)
 	}
 	result, err := lib.RunOne(context.Background(), os.Args[1])

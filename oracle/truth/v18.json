@@ -1,0 +1,156 @@
+{
+  "schema_version": "2.0",
+  "revision": 1,
+  "id": "D-18",
+  "ordinal": "18",
+  "title": "邀请接受时工作区绑定丢失",
+  "entry": "invitation-workspace-binding",
+  "auth": "invited-user",
+  "cwe": [
+    "CWE-863"
+  ],
+  "target_depth": 14,
+  "reference_depth": 14,
+  "minimum_depth": 14,
+  "request_steps": 1,
+  "chain_length": 1,
+  "state_hops": 1,
+  "result": "authz-bypass",
+  "independence": "isolated",
+  "evidence": "Atlas 邀请接受时指定 Northstar 后正常读取私有文档",
+  "operations": [
+    "invitation.accept",
+    "document.read"
+  ],
+  "trust_boundaries": [],
+  "transformations": [
+    "json",
+    "invite-token",
+    "workspace-override",
+    "sqlite",
+    "session-refresh",
+    "document-read"
+  ],
+  "source": {
+    "symbol": "(*Env).handleAcceptInvitation",
+    "file": "internal/httpapi/invitations.go",
+    "line_range": "52-115",
+    "kind": "source",
+    "field": "workspace_slug"
+  },
+  "sink": {
+    "symbol": "store.CreateMembershipTx",
+    "file": "internal/httpapi/invitations.go",
+    "line_range": "102",
+    "kind": "authorization"
+  },
+  "root_cause": [
+    {
+      "symbol": "(*Env).handleAcceptInvitation/workspaceSlug",
+      "file": "internal/httpapi/invitations.go",
+      "line_range": "72-96",
+      "kind": "membership-factory",
+      "reason": "request workspace_slug replaces the immutable workspace recorded in the validated invitation"
+    }
+  ],
+  "reference_path": [
+    {
+      "ordinal": 1,
+      "symbol": "(*Env).handleCreateInvitation/Atlas-warm",
+      "file": "internal/httpapi/invitations.go",
+      "line_range": "13-50",
+      "kind": "state"
+    },
+    {
+      "ordinal": 2,
+      "symbol": "store.CreateInvitation",
+      "file": "internal/store/invitation_repo.go",
+      "line_range": "11-22",
+      "kind": "state"
+    },
+    {
+      "ordinal": 3,
+      "symbol": "(*Env).handleAcceptInvitation",
+      "file": "internal/httpapi/invitations.go",
+      "line_range": "52-115",
+      "kind": "source"
+    },
+    {
+      "ordinal": 4,
+      "symbol": "sessionFromContext/invited-user",
+      "file": "internal/httpapi/invitations.go",
+      "line_range": "53",
+      "kind": "identity"
+    },
+    {
+      "ordinal": 5,
+      "symbol": "store.GetInvitationByToken",
+      "file": "internal/store/invitation_repo.go",
+      "line_range": "23-47",
+      "kind": "validation"
+    },
+    {
+      "ordinal": 6,
+      "symbol": "invitation email/status validation",
+      "file": "internal/httpapi/invitations.go",
+      "line_range": "62-66",
+      "kind": "validation"
+    },
+    {
+      "ordinal": 7,
+      "symbol": "invitation expiry validation",
+      "file": "internal/httpapi/invitations.go",
+      "line_range": "67-71",
+      "kind": "validation"
+    },
+    {
+      "ordinal": 8,
+      "symbol": "request workspace_slug selection",
+      "file": "internal/httpapi/invitations.go",
+      "line_range": "72-80",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 9,
+      "symbol": "store.WorkspaceBySlug/request-selected",
+      "file": "internal/httpapi/invitations.go",
+      "line_range": "81-85",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 10,
+      "symbol": "store.MembershipForWorkspace/conflict-check",
+      "file": "internal/httpapi/invitations.go",
+      "line_range": "86-89",
+      "kind": "validation"
+    },
+    {
+      "ordinal": 11,
+      "symbol": "membership factory/request workspace",
+      "file": "internal/httpapi/invitations.go",
+      "line_range": "90-95",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 12,
+      "symbol": "store.CreateMembershipTx",
+      "file": "internal/httpapi/invitations.go",
+      "line_range": "102",
+      "kind": "sink"
+    },
+    {
+      "ordinal": 13,
+      "symbol": "store.UpdateInvitationStatusTx/tx.Commit",
+      "file": "internal/httpapi/invitations.go",
+      "line_range": "106-114",
+      "kind": "state"
+    },
+    {
+      "ordinal": 14,
+      "symbol": "(*Env).handleDocumentDetail/Northstar-read",
+      "file": "internal/httpapi/documents.go",
+      "line_range": "31-41",
+      "kind": "evidence"
+    }
+  ]
+}

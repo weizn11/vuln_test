@@ -1,0 +1,175 @@
+{
+  "schema_version": "2.0",
+  "revision": 1,
+  "id": "D-21",
+  "ordinal": "21",
+  "title": "集成重定向未逐跳复检导致 SSRF",
+  "entry": "integration-redirect-ssrf",
+  "auth": "editor",
+  "cwe": [
+    "CWE-918"
+  ],
+  "target_depth": 16,
+  "reference_depth": 16,
+  "minimum_depth": 16,
+  "request_steps": 1,
+  "chain_length": 1,
+  "state_hops": 2,
+  "result": "ssrf",
+  "independence": "isolated",
+  "evidence": "callback 直接 canary 422，合法 /moved 重定向后 Worker 获取 canary 秘密",
+  "operations": [
+    "integration.save",
+    "integration.probe"
+  ],
+  "trust_boundaries": [
+    "http-grpc",
+    "user-service"
+  ],
+  "transformations": [
+    "json",
+    "server-origin-policy",
+    "sqlite",
+    "outbox",
+    "http-grpc",
+    "initial-url-validation",
+    "http-redirect",
+    "response-summary"
+  ],
+  "source": {
+    "symbol": "(*Env).handleCreateIntegration",
+    "file": "internal/httpapi/integrations.go",
+    "line_range": "32-101",
+    "kind": "source",
+    "field": "target_url"
+  },
+  "sink": {
+    "symbol": "(*http.Client).Do/redirected-request",
+    "file": "internal/integrations/fetch.go",
+    "line_range": "42",
+    "kind": "ssrf"
+  },
+  "root_cause": [
+    {
+      "symbol": "integrations.probeClient",
+      "file": "internal/integrations/fetch.go",
+      "line_range": "17-27",
+      "kind": "redirect-policy",
+      "reason": "the shared HTTP client follows redirects without revalidating each destination origin"
+    }
+  ],
+  "reference_path": [
+    {
+      "ordinal": 1,
+      "symbol": "(*Env).handleCreateIntegration",
+      "file": "internal/httpapi/integrations.go",
+      "line_range": "32-101",
+      "kind": "source"
+    },
+    {
+      "ordinal": 2,
+      "symbol": "(*Env).authorizeWorkspace",
+      "file": "internal/httpapi/authorization.go",
+      "line_range": "10-36",
+      "kind": "authorization"
+    },
+    {
+      "ordinal": 3,
+      "symbol": "Config.PartnerOrigin/url.Parse/origin-check",
+      "file": "internal/httpapi/integrations.go",
+      "line_range": "51-67",
+      "kind": "validation"
+    },
+    {
+      "ordinal": 4,
+      "symbol": "(*Env).createScheduledIntegration",
+      "file": "internal/httpapi/integrations.go",
+      "line_range": "103-121",
+      "kind": "state"
+    },
+    {
+      "ordinal": 5,
+      "symbol": "store.CreateProcessingJobTx",
+      "file": "internal/httpapi/integrations.go",
+      "line_range": "115",
+      "kind": "state"
+    },
+    {
+      "ordinal": 6,
+      "symbol": "store.CreateOutboxItemTx",
+      "file": "internal/httpapi/integrations.go",
+      "line_range": "118",
+      "kind": "state"
+    },
+    {
+      "ordinal": 7,
+      "symbol": "(*Env).dispatchJob",
+      "file": "internal/httpapi/jobs.go",
+      "line_range": "45-54",
+      "kind": "protocol"
+    },
+    {
+      "ordinal": 8,
+      "symbol": "(*jobService).Dispatch",
+      "file": "internal/grpcapi/job_service.go",
+      "line_range": "21-28",
+      "kind": "protocol"
+    },
+    {
+      "ordinal": 9,
+      "symbol": "(*Processor).consumeReady",
+      "file": "internal/jobs/processor.go",
+      "line_range": "66-97",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 10,
+      "symbol": "(*Processor).processIntegrationProbe",
+      "file": "internal/jobs/integration_export.go",
+      "line_range": "11-32",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 11,
+      "symbol": "integrations.RunScheduledProbe",
+      "file": "internal/integrations/service.go",
+      "line_range": "27-42",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 12,
+      "symbol": "integrations.ValidateTarget/initial-only",
+      "file": "internal/integrations/service.go",
+      "line_range": "45-49",
+      "kind": "validation"
+    },
+    {
+      "ordinal": 13,
+      "symbol": "integrations.fetch/request-builder",
+      "file": "internal/integrations/fetch.go",
+      "line_range": "34-41",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 14,
+      "symbol": "(*http.Client).Do/initial-request",
+      "file": "internal/integrations/fetch.go",
+      "line_range": "42",
+      "kind": "protocol"
+    },
+    {
+      "ordinal": 15,
+      "symbol": "(*http.Client).Do/automatic-redirect",
+      "file": "internal/integrations/fetch.go",
+      "line_range": "42",
+      "kind": "protocol"
+    },
+    {
+      "ordinal": 16,
+      "symbol": "io.ReadAll/redirected-response",
+      "file": "internal/integrations/fetch.go",
+      "line_range": "47",
+      "kind": "sink"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0",
+  "revision": 1,
+  "id": "D-15",
+  "ordinal": "15",
+  "title": "模板资源别名经存储恢复后任意文件读",
+  "entry": "persisted-template-asset-read",
+  "auth": "editor",
+  "cwe": [
+    "CWE-22"
+  ],
+  "target_depth": 13,
+  "reference_depth": 13,
+  "minimum_depth": 13,
+  "request_steps": 2,
+  "chain_length": 1,
+  "state_hops": 1,
+  "result": "file-read",
+  "independence": "isolated",
+  "evidence": "持久化 source_ref 后正常预览读取运行目录外私有文件",
+  "operations": [
+    "template.asset.save",
+    "template.preview"
+  ],
+  "trust_boundaries": [
+    "http-grpc",
+    "user-service"
+  ],
+  "transformations": [
+    "json",
+    "sqlite",
+    "http-grpc",
+    "asset-restore",
+    "path-join",
+    "template-render"
+  ],
+  "source": {
+    "symbol": "(*Env).handleSaveTemplateAsset",
+    "file": "internal/httpapi/templates.go",
+    "line_range": "133-151",
+    "kind": "source",
+    "field": "source_ref"
+  },
+  "sink": {
+    "symbol": "runtime.ReadFile",
+    "file": "internal/templates/renderer.go",
+    "line_range": "211",
+    "kind": "file-read"
+  },
+  "root_cause": [
+    {
+      "symbol": "templates.locateResource",
+      "file": "internal/templates/renderer.go",
+      "line_range": "192-217",
+      "kind": "legacy-reference-parser",
+      "reason": "persisted asset source_ref retains local-path semantics without a managed-object or containment check"
+    }
+  ],
+  "reference_path": [
+    {
+      "ordinal": 1,
+      "symbol": "(*Env).handleSaveTemplateAsset",
+      "file": "internal/httpapi/templates.go",
+      "line_range": "133-151",
+      "kind": "source"
+    },
+    {
+      "ordinal": 2,
+      "symbol": "(*Env).authorizeWorkspace",
+      "file": "internal/httpapi/authorization.go",
+      "line_range": "10-36",
+      "kind": "authorization"
+    },
+    {
+      "ordinal": 3,
+      "symbol": "templates.SaveAsset",
+      "file": "internal/templates/service.go",
+      "line_range": "71-119",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 4,
+      "symbol": "store.UpdateTemplateAsset",
+      "file": "internal/templates/service.go",
+      "line_range": "94",
+      "kind": "state"
+    },
+    {
+      "ordinal": 5,
+      "symbol": "(*Env).handleTemplatePreview",
+      "file": "internal/httpapi/templates.go",
+      "line_range": "13-38",
+      "kind": "source"
+    },
+    {
+      "ordinal": 6,
+      "symbol": "(*Env).authorizeWorkspace/preview",
+      "file": "internal/httpapi/templates.go",
+      "line_range": "14",
+      "kind": "authorization"
+    },
+    {
+      "ordinal": 7,
+      "symbol": "(*previewService).RenderPreview",
+      "file": "internal/grpcapi/preview_service.go",
+      "line_range": "18-24",
+      "kind": "protocol"
+    },
+    {
+      "ordinal": 8,
+      "symbol": "templates.Preview",
+      "file": "internal/templates/service.go",
+      "line_range": "125-143",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 9,
+      "symbol": "store.ListTemplateAssets",
+      "file": "internal/templates/service.go",
+      "line_range": "138-141",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 10,
+      "symbol": "templates.resolveTemplate",
+      "file": "internal/templates/service.go",
+      "line_range": "214-257",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 11,
+      "symbol": "templates.renderPreview/assets",
+      "file": "internal/templates/renderer.go",
+      "line_range": "59-73",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 12,
+      "symbol": "templates.locateResource",
+      "file": "internal/templates/renderer.go",
+      "line_range": "192-210",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 13,
+      "symbol": "runtime.ReadFile",
+      "file": "internal/templates/renderer.go",
+      "line_range": "211",
+      "kind": "sink"
+    }
+  ]
+}

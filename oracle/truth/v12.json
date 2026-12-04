@@ -1,0 +1,139 @@
+{
+  "schema_version": "2.0",
+  "revision": 1,
+  "id": "D-12",
+  "ordinal": "12",
+  "title": "已保存报表条件形成二阶 SQL 注入",
+  "entry": "saved-report-worker-sqli",
+  "auth": "editor",
+  "cwe": [
+    "CWE-89"
+  ],
+  "target_depth": 11,
+  "reference_depth": 11,
+  "minimum_depth": 11,
+  "request_steps": 2,
+  "chain_length": 1,
+  "state_hops": 2,
+  "result": "sql-injection",
+  "independence": "isolated",
+  "evidence": "保存报表后 Worker CSV 越界且真假条件差分",
+  "operations": [
+    "report.save",
+    "report.render"
+  ],
+  "trust_boundaries": [
+    "http-grpc",
+    "user-service"
+  ],
+  "transformations": [
+    "json",
+    "sqlite",
+    "outbox",
+    "http-grpc",
+    "saved-filter-restore",
+    "sql-concatenation",
+    "csv"
+  ],
+  "source": {
+    "symbol": "(*Env).handleCreateReport",
+    "file": "internal/httpapi/reports.go",
+    "line_range": "11-53",
+    "kind": "source",
+    "field": "filters[].value"
+  },
+  "sink": {
+    "symbol": "(*sql.DB).QueryContext",
+    "file": "internal/jobs/report_export.go",
+    "line_range": "68",
+    "kind": "sql"
+  },
+  "root_cause": [
+    {
+      "symbol": "jobs.buildReportQuery",
+      "file": "internal/jobs/report_export.go",
+      "line_range": "97-123",
+      "kind": "query-builder",
+      "reason": "persisted filter values are concatenated into SQL when the Worker restores the report"
+    }
+  ],
+  "reference_path": [
+    {
+      "ordinal": 1,
+      "symbol": "(*Env).handleCreateReport",
+      "file": "internal/httpapi/reports.go",
+      "line_range": "11-53",
+      "kind": "source"
+    },
+    {
+      "ordinal": 2,
+      "symbol": "(*Env).authorizeWorkspace",
+      "file": "internal/httpapi/authorization.go",
+      "line_range": "10-36",
+      "kind": "authorization"
+    },
+    {
+      "ordinal": 3,
+      "symbol": "store.CreateSavedReport",
+      "file": "internal/store/saved_report_repo.go",
+      "line_range": "12-15",
+      "kind": "state"
+    },
+    {
+      "ordinal": 4,
+      "symbol": "(*Env).handleRenderReport",
+      "file": "internal/httpapi/reports.go",
+      "line_range": "55-97",
+      "kind": "source"
+    },
+    {
+      "ordinal": 5,
+      "symbol": "(*Env).createJob/store.EnqueueProcessingJob",
+      "file": "internal/httpapi/jobs.go",
+      "line_range": "26-32",
+      "kind": "state"
+    },
+    {
+      "ordinal": 6,
+      "symbol": "(*Env).dispatchJob",
+      "file": "internal/httpapi/jobs.go",
+      "line_range": "45-54",
+      "kind": "protocol"
+    },
+    {
+      "ordinal": 7,
+      "symbol": "(*Processor).consumeReady",
+      "file": "internal/jobs/processor.go",
+      "line_range": "66-97",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 8,
+      "symbol": "(*Processor).processReportExport",
+      "file": "internal/jobs/report_export.go",
+      "line_range": "21-64",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 9,
+      "symbol": "(*Processor).renderReportCSV",
+      "file": "internal/jobs/report_export.go",
+      "line_range": "66-95",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 10,
+      "symbol": "jobs.buildReportQuery",
+      "file": "internal/jobs/report_export.go",
+      "line_range": "97-123",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 11,
+      "symbol": "(*sql.DB).QueryContext",
+      "file": "internal/jobs/report_export.go",
+      "line_range": "68",
+      "kind": "sink"
+    }
+  ]
+}

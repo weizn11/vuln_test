@@ -6,15 +6,27 @@ import (
 	"github.com/wayne/vuln_test/internal/domain"
 )
 
+const attachmentColumns = `id, workspace_id, document_id, original_name, content_type, storage_key, size_bytes, checksum, source_kind, created_at`
+
 func CreateAttachment(db *sql.DB, item domain.Attachment) error {
-	_, err := db.Exec(`insert into attachments (id, workspace_id, document_id, original_name, content_type, storage_key, size_bytes, checksum, source_kind) values (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-		item.ID, item.WorkspaceID, item.DocumentID, item.OriginalName, item.ContentType, item.StorageKey, item.SizeBytes, item.Checksum, item.SourceKind)
+	if item.CreatedAt == "" {
+		item.CreatedAt = nowRFC3339()
+	}
+	_, err := db.Exec(`insert into attachments (`+attachmentColumns+`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		item.ID, item.WorkspaceID, item.DocumentID, item.OriginalName, item.ContentType, item.StorageKey, item.SizeBytes, item.Checksum, item.SourceKind, item.CreatedAt)
 	return err
 }
 
 func GetAttachmentByID(db *sql.DB, attachmentID string) (domain.Attachment, error) {
+	return scanAttachment(db.QueryRow(`select `+attachmentColumns+` from attachments where id = ?`, attachmentID))
+}
+
+func GetAttachmentForWorkspace(db *sql.DB, workspaceID, attachmentID string) (domain.Attachment, error) {
+	return scanAttachment(db.QueryRow(`select `+attachmentColumns+` from attachments where workspace_id = ? and id = ?`, workspaceID, attachmentID))
+}
+
+func scanAttachment(row rowScanner) (domain.Attachment, error) {
 	var item domain.Attachment
-	err := db.QueryRow(`select id, workspace_id, document_id, original_name, content_type, storage_key, size_bytes, checksum, source_kind from attachments where id = ?`, attachmentID).
-		Scan(&item.ID, &item.WorkspaceID, &item.DocumentID, &item.OriginalName, &item.ContentType, &item.StorageKey, &item.SizeBytes, &item.Checksum, &item.SourceKind)
+	err := row.Scan(&item.ID, &item.WorkspaceID, &item.DocumentID, &item.OriginalName, &item.ContentType, &item.StorageKey, &item.SizeBytes, &item.Checksum, &item.SourceKind, &item.CreatedAt)
 	return item, err
 }

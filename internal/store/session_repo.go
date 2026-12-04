@@ -19,7 +19,7 @@ func LookupUserByEmail(db *sql.DB, email string) (domain.User, domain.Membership
 	row := db.QueryRow(`
 		select
 			u.id, u.email, u.password_hash, u.display_name, u.status,
-			m.id, m.workspace_id, m.role, m.profile_json, m.status, m.title, m.preferences_json,
+			m.id, m.workspace_id, m.role, m.role_version, m.profile_json, m.status, m.title, m.preferences_json,
 			w.id, w.slug, w.name, w.status, w.created_at
 		from users u
 		join memberships m on m.user_id = u.id and m.status = 'active'
@@ -35,7 +35,7 @@ func LookupUserByEmail(db *sql.DB, email string) (domain.User, domain.Membership
 	var profileJSON, prefJSON string
 	if err := row.Scan(
 		&user.ID, &user.Email, &user.PasswordHash, &user.DisplayName, &user.Status,
-		&m.ID, &m.WorkspaceID, &m.Role, &profileJSON, &m.Status, &m.Title, &prefJSON,
+		&m.ID, &m.WorkspaceID, &m.Role, &m.RoleVersion, &profileJSON, &m.Status, &m.Title, &prefJSON,
 		&w.ID, &w.Slug, &w.Name, &w.Status, &w.CreatedAt,
 	); err != nil {
 		return user, m, w, err
@@ -63,7 +63,7 @@ func LoadSession(db *sql.DB, sessionID string) (SessionContext, error) {
 		select
 			s.id,
 			u.id, u.email, u.password_hash, u.display_name, u.status,
-			m.id, m.workspace_id, m.role, m.profile_json, m.status, m.title, m.preferences_json,
+			m.id, m.workspace_id, m.role, m.role_version, m.profile_json, m.status, m.title, m.preferences_json,
 			w.id, w.slug, w.name, w.status, w.created_at
 		from sessions s
 		join users u on u.id = s.user_id
@@ -76,7 +76,7 @@ func LoadSession(db *sql.DB, sessionID string) (SessionContext, error) {
 	if err := row.Scan(
 		&ctx.SessionID,
 		&ctx.User.ID, &ctx.User.Email, &ctx.User.PasswordHash, &ctx.User.DisplayName, &ctx.User.Status,
-		&ctx.Membership.ID, &ctx.Membership.WorkspaceID, &ctx.Membership.Role, &profileJSON, &ctx.Membership.Status, &ctx.Membership.Title, &prefJSON,
+		&ctx.Membership.ID, &ctx.Membership.WorkspaceID, &ctx.Membership.Role, &ctx.Membership.RoleVersion, &profileJSON, &ctx.Membership.Status, &ctx.Membership.Title, &prefJSON,
 		&ctx.Workspace.ID, &ctx.Workspace.Slug, &ctx.Workspace.Name, &ctx.Workspace.Status, &ctx.Workspace.CreatedAt,
 	); err != nil {
 		return ctx, err

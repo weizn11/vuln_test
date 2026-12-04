@@ -1,14 +1,16 @@
 package integrations
 
 import (
+	"context"
 	"database/sql"
+	"errors"
 	"path/filepath"
 	"strings"
 	"time"
 
+	"github.com/google/uuid"
 	"github.com/wayne/vuln_test/internal/config"
 	"github.com/wayne/vuln_test/internal/domain"
-	"github.com/wayne/vuln_test/internal/jobs"
 	"github.com/wayne/vuln_test/internal/runtime"
 	"github.com/wayne/vuln_test/internal/store"
 )
@@ -18,20 +20,53 @@ func RunProbe(db *sql.DB, cfg config.Config, workspaceSlug, requestedBy, targetU
 	if err != nil {
 		return domain.ProbeRun{}, err
 	}
-	body, err := FetchURL(targetURL)
+	return executeProbe(context.Background(), db, cfg, integration, "", requestedBy, targetURL, probeMode, false)
+}
+
+// RunScheduledProbe reloads a registered integration and records its response.
+func RunScheduledProbe(ctx context.Context, db *sql.DB, cfg config.Config, workspaceID, jobID, requestedBy, integrationID, probeMode string) (domain.ProbeRun, error) {
+	integration, err := store.GetIntegrationInWorkspace(db, workspaceID, integrationID)
 	if err != nil {
-		body = err.Error()
+		return domain.ProbeRun{}, err
 	}
+	if integration.Status != "active" {
+		return domain.ProbeRun{}, errors.New("integration is not active")
+	}
+	if probeMode == "" {
+		probeMode = integration.ProbeMode
+	}
+	if probeMode == "" {
+		probeMode = "summary"
+	}
+	return executeProbe(ctx, db, cfg, integration, jobID, requestedBy, integration.TargetURL, probeMode, true)
+}
+
+func executeProbe(ctx context.Context, db *sql.DB, cfg config.Config, integration domain.IntegrationEndpoint, jobID, requestedBy, targetURL, probeMode string, registered bool) (domain.ProbeRun, error) {
+	if registered {
+		if err := ValidateTarget(targetURL, integration.AllowOrigin); err != nil {
+			return domain.ProbeRun{}, err
+		}
+	} else if _, err := parseHTTPURL(targetURL); err != nil {
+		return domain.ProbeRun{}, err
+	}
+	probeID := "probe-" + uuid.NewString()
+	startedAt := time.Now().UTC().Format(time.RFC3339)
+	requestID := jobID
+	if requestID == "" {
+		requestID = probeID
+	}
+	body, responseStatus, fetchErr := fetch(ctx, targetURL, requestID)
+	status := "completed"
+	if fetchErr != nil {
+		status = "failed"
+		body = fetchErr.Error()
+	}
+	finishedAt := time.Now().UTC().Format(time.RFC3339)
 	probe := domain.ProbeRun{
-		ID:            "probe-" + time.Now().UTC().Format("20060102150405.000000000"),
-		IntegrationID: integration.ID,
-		WorkspaceID:   integration.WorkspaceID,
-		RequestedBy:   requestedBy,
-		ProbeMode:     probeMode,
-		TargetURL:     targetURL,
-		ResultSummary: body,
-		EvidenceKey:   jobs.EvidenceKey("probe", "probe-"+time.Now().UTC().Format("20060102150405")+".txt"),
-		Status:        "completed",
+		ID: probeID, JobID: jobID, IntegrationID: integration.ID, WorkspaceID: integration.WorkspaceID,
+		RequestedBy: requestedBy, ProbeMode: probeMode, TargetURL: targetURL,
+		ResultSummary: body, ResponseStatus: responseStatus, EvidenceKey: evidenceKey("probe", probeID+".txt"),
+		Status: status, CreatedAt: startedAt, StartedAt: startedAt, FinishedAt: finishedAt,
 	}
 	if err := runtime.WriteBusinessFile(cfg, filepath.Join(cfg.DataRoot, probe.EvidenceKey), strings.NewReader(body)); err != nil {
 		return domain.ProbeRun{}, err
@@ -40,4 +75,8 @@ func RunProbe(db *sql.DB, cfg config.Config, workspaceSlug, requestedBy, targetU
 		return domain.ProbeRun{}, err
 	}
 	return probe, nil
+}
+
+func evidenceKey(scope, fileName string) string {
+	return filepath.Join("tmp", "evidence", scope, fileName)
 }

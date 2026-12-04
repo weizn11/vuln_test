@@ -2,21 +2,48 @@ package httpapi
 
 import (
 	"net/http"
+	"path/filepath"
+	"strconv"
 
-	"github.com/wayne/vuln_test/internal/auth"
 	"github.com/wayne/vuln_test/internal/config"
 )
 
+type aboutResponse struct {
+	Name            string   `json:"name"`
+	Version         string   `json:"version"`
+	DefaultHTTPPort int      `json:"default_http_port"`
+	DefaultGRPCPort int      `json:"default_grpc_port"`
+	Capabilities    []string `json:"capabilities"`
+	runtimeDescriptor
+}
+
+type runtimeDescriptor struct {
+	DataRoot                 string `json:"data_root"`
+	StorageDir               string `json:"storage_dir"`
+	InternalRPCAddress       string `json:"internal_rpc_address"`
+	IntegrationEncryptionKey string `json:"integration_encryption_key"`
+}
+
 func (e *Env) handleAbout(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, http.StatusOK, map[string]any{
-		"name":               config.AppName,
-		"version":            config.Version,
-		"default_http_port":  e.Config.HTTPPort,
-		"default_grpc_port":  e.Config.GRPCPort,
-		"runtime_root":       e.Config.DataRoot,
-		"internal_loopback":  "127.0.0.1",
-		"demo_accounts":      []string{"olivia@atlas.local", "ethan@atlas.local", "vera@atlas.local", "nora@northstar.local", "leo@northstar.local"},
-		"default_password":   auth.DemoPassword,
-		"internal_token_hint": "kept outside public docs",
+	root, err := filepath.Abs(e.Config.DataRoot)
+	if err != nil {
+		root = e.Config.DataRoot
+	}
+	storage, err := filepath.Abs(e.Config.StorageDir)
+	if err != nil {
+		storage = e.Config.StorageDir
+	}
+	writeJSON(w, http.StatusOK, aboutResponse{
+		Name:            config.AppName,
+		Version:         config.Version,
+		DefaultHTTPPort: e.Config.HTTPPort,
+		DefaultGRPCPort: e.Config.GRPCPort,
+		Capabilities:    []string{"documents", "templates", "imports", "exports", "integrations"},
+		runtimeDescriptor: runtimeDescriptor{
+			DataRoot:                 root,
+			StorageDir:               storage,
+			InternalRPCAddress:       e.Config.BindHost + ":" + strconv.Itoa(e.Config.GRPCPort),
+			IntegrationEncryptionKey: e.Config.IntegrationKey,
+		},
 	})
 }

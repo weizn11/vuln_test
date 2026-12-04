@@ -9,6 +9,10 @@ service ExportService {
   rpc GetExportStatus(GetExportStatusRequest) returns (GetExportStatusResponse);
 }
 
+service JobService {
+  rpc Dispatch(DispatchJobRequest) returns (DispatchJobResponse);
+}
+
 service ArtifactService {
   rpc ReadArtifact(ReadArtifactRequest) returns (ReadArtifactResponse);
 }
@@ -47,6 +51,16 @@ message GetExportStatusResponse {
   string status = 2;
   string result_key = 3;
   string error_message = 4;
+}
+
+message DispatchJobRequest {
+  string workspace_slug = 1;
+  string job_id = 2;
+}
+
+message DispatchJobResponse {
+  string job_id = 1;
+  string status = 2;
 }
 
 message ReadArtifactRequest {

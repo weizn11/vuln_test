@@ -65,7 +65,7 @@ func TestHTTPExportTriggersGRPCProcessing(t *testing.T) {
 	}
 	loginResp.Body.Close()
 
-	exportReq := bytes.NewBufferString(`{"document_id":"doc-atlas-1","format":"html","profile_name":"snapshot","parameters":{"section":"summary"}}`)
+	exportReq := bytes.NewBufferString(`{"document_id":"doc-atlas-1","format":"txt","profile_name":"portable","output_name":"weekly-brief.txt"}`)
 	exportResp, err := client.Post(cfg.BaseURL()+"/api/workspaces/atlas-research/exports", "application/json", exportReq)
 	if err != nil {
 		t.Fatalf("create export: %v", err)

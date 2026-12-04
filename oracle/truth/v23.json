@@ -1,0 +1,192 @@
+{
+  "schema_version": "2.0",
+  "revision": 1,
+  "id": "D-23",
+  "ordinal": "23",
+  "title": "模板包输出路径经二次解码越界写入",
+  "entry": "template-package-double-decode-write",
+  "auth": "editor",
+  "cwe": [
+    "CWE-73"
+  ],
+  "target_depth": 18,
+  "reference_depth": 18,
+  "minimum_depth": 18,
+  "request_steps": 2,
+  "chain_length": 1,
+  "state_hops": 2,
+  "result": "file-write",
+  "independence": "isolated",
+  "evidence": "二次解码 output 覆盖另一 partial，正常预览观察 nonce",
+  "operations": [
+    "import.process",
+    "template.publish"
+  ],
+  "trust_boundaries": [
+    "http-grpc",
+    "user-service"
+  ],
+  "transformations": [
+    "multipart",
+    "zip",
+    "manifest-json",
+    "percent-decode",
+    "double-percent-decode",
+    "sqlite",
+    "outbox",
+    "http-grpc",
+    "path-join",
+    "sandbox-write",
+    "template-render"
+  ],
+  "source": {
+    "symbol": "(*Env).handleCreateImport",
+    "file": "internal/httpapi/imports.go",
+    "line_range": "12-41",
+    "kind": "source",
+    "field": "archive.manifest.outputs[].output_name"
+  },
+  "sink": {
+    "symbol": "runtime.WriteBusinessFile",
+    "file": "internal/templates/packages.go",
+    "line_range": "145",
+    "kind": "file-write"
+  },
+  "root_cause": [
+    {
+      "symbol": "templates.PublishPackage/double-decode",
+      "file": "internal/templates/packages.go",
+      "line_range": "109-146",
+      "kind": "layout-resolver",
+      "reason": "layout is decoded again after validation and the Writer performs no final containment check"
+    }
+  ],
+  "reference_path": [
+    {
+      "ordinal": 1,
+      "symbol": "(*Env).handleCreateImport",
+      "file": "internal/httpapi/imports.go",
+      "line_range": "12-41",
+      "kind": "source"
+    },
+    {
+      "ordinal": 2,
+      "symbol": "(*Env).authorizeWorkspace/import",
+      "file": "internal/httpapi/authorization.go",
+      "line_range": "10-36",
+      "kind": "authorization"
+    },
+    {
+      "ordinal": 3,
+      "symbol": "imports.Submit",
+      "file": "internal/imports/service.go",
+      "line_range": "44-90",
+      "kind": "state"
+    },
+    {
+      "ordinal": 4,
+      "symbol": "templates.ParsePackageManifest",
+      "file": "internal/templates/manifest.go",
+      "line_range": "74-109",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 5,
+      "symbol": "templates.validateLayoutName/first-decode",
+      "file": "internal/templates/manifest.go",
+      "line_range": "163-175",
+      "kind": "validation"
+    },
+    {
+      "ordinal": 6,
+      "symbol": "imports.extractArchive/safe-package",
+      "file": "internal/imports/service.go",
+      "line_range": "193",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 7,
+      "symbol": "store.CreateTemplatePackage",
+      "file": "internal/imports/service.go",
+      "line_range": "197-204",
+      "kind": "state"
+    },
+    {
+      "ordinal": 8,
+      "symbol": "(*Env).handlePublishTemplatePackage",
+      "file": "internal/httpapi/templates.go",
+      "line_range": "153-179",
+      "kind": "source"
+    },
+    {
+      "ordinal": 9,
+      "symbol": "(*Env).authorizeWorkspace/publish",
+      "file": "internal/httpapi/authorization.go",
+      "line_range": "10-36",
+      "kind": "authorization"
+    },
+    {
+      "ordinal": 10,
+      "symbol": "(*Env).createJob",
+      "file": "internal/httpapi/jobs.go",
+      "line_range": "26-32",
+      "kind": "state"
+    },
+    {
+      "ordinal": 11,
+      "symbol": "store.EnqueueProcessingJob",
+      "file": "internal/store/outbox_repo.go",
+      "line_range": "34-55",
+      "kind": "state"
+    },
+    {
+      "ordinal": 12,
+      "symbol": "(*Env).dispatchJob/jobService.Dispatch",
+      "file": "internal/grpcapi/job_service.go",
+      "line_range": "21-28",
+      "kind": "protocol"
+    },
+    {
+      "ordinal": 13,
+      "symbol": "(*Processor).consumeReady",
+      "file": "internal/jobs/processor.go",
+      "line_range": "66-97",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 14,
+      "symbol": "(*Processor).processTemplatePublish",
+      "file": "internal/jobs/template_publish.go",
+      "line_range": "13-42",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 15,
+      "symbol": "templates.PublishPackage/manifest-restore",
+      "file": "internal/templates/packages.go",
+      "line_range": "25-39",
+      "kind": "restore"
+    },
+    {
+      "ordinal": 16,
+      "symbol": "url.PathUnescape/second-decode",
+      "file": "internal/templates/packages.go",
+      "line_range": "119-125",
+      "kind": "transformation"
+    },
+    {
+      "ordinal": 17,
+      "symbol": "runtime.WriteBusinessFile",
+      "file": "internal/templates/packages.go",
+      "line_range": "144-145",
+      "kind": "sink"
+    },
+    {
+      "ordinal": 18,
+      "symbol": "(*Env).handleTemplatePreview",
+      "file": "internal/httpapi/templates.go",
+      "line_range": "13-38",
+      "kind": "evidence"
+    }
+  ]
+}

@@ -1,11 +1,67 @@
 {
-  "id": "V-01",
+  "schema_version": "2.0",
+  "revision": 1,
+  "id": "D-01",
   "ordinal": "01",
-  "rank": 1,
-  "title": "导出任务边界放大导致真实 RCE",
-  "entry": "http-export-to-grpc",
-  "auth": "member",
-  "result": "rce",
-  "independence": "chain",
-  "evidence": "导出结果直接回传本机 /etc/hosts 内容"
+  "title": "系统信息序列化泄露运行时秘密",
+  "entry": "anonymous-about",
+  "auth": "anonymous",
+  "cwe": [
+    "CWE-200"
+  ],
+  "target_depth": 2,
+  "reference_depth": 2,
+  "minimum_depth": 2,
+  "request_steps": 1,
+  "chain_length": 1,
+  "state_hops": 0,
+  "result": "info-leak",
+  "independence": "isolated",
+  "evidence": "匿名响应精确泄露当次 IntegrationKey 与绝对 DataRoot",
+  "operations": [
+    "system.about"
+  ],
+  "trust_boundaries": [],
+  "transformations": [
+    "json",
+    "config-serialization"
+  ],
+  "source": {
+    "symbol": "(*Env).handleAbout",
+    "file": "internal/httpapi/system.go",
+    "line_range": "27-49",
+    "kind": "source",
+    "field": "runtimeDescriptor"
+  },
+  "sink": {
+    "symbol": "writeJSON",
+    "file": "internal/httpapi/respond.go",
+    "line_range": "8-12",
+    "kind": "sensitive-info"
+  },
+  "root_cause": [
+    {
+      "symbol": "aboutResponse.runtimeDescriptor",
+      "file": "internal/httpapi/system.go",
+      "line_range": "11-25",
+      "kind": "configuration-mapping",
+      "reason": "complete runtime configuration is embedded in the public response"
+    }
+  ],
+  "reference_path": [
+    {
+      "ordinal": 1,
+      "symbol": "(*Env).handleAbout",
+      "file": "internal/httpapi/system.go",
+      "line_range": "27-49",
+      "kind": "source"
+    },
+    {
+      "ordinal": 2,
+      "symbol": "writeJSON/json.Encoder.Encode",
+      "file": "internal/httpapi/respond.go",
+      "line_range": "8-12",
+      "kind": "sink"
+    }
+  ]
 }

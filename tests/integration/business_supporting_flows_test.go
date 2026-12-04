@@ -191,7 +191,7 @@ func TestSupportingBusinessFlows(t *testing.T) {
 	})
 
 	t.Run("membership patch", func(t *testing.T) {
-		req, err := http.NewRequest(http.MethodPatch, cfg.BaseURL()+"/api/workspaces/atlas-research/members/m-user-ethan", strings.NewReader(`{"display_name":"Atlas Operator","role":"owner","profile":{"display_name":"Atlas Operator"}}`))
+		req, err := http.NewRequest(http.MethodPatch, cfg.BaseURL()+"/api/workspaces/atlas-research/members/m-user-ethan", strings.NewReader(`{"display_name":"Atlas Operator","profile":{"display_name":"Atlas Operator"}}`))
 		if err != nil {
 			t.Fatalf("new patch request: %v", err)
 		}
@@ -208,9 +208,9 @@ func TestSupportingBusinessFlows(t *testing.T) {
 		if err := json.NewDecoder(resp.Body).Decode(&membership); err != nil {
 			t.Fatalf("decode membership: %v", err)
 		}
-		role, _ := membership["role"].(string)
-		if role != "owner" {
-			t.Fatalf("expected escalated role, got %q", role)
+		title, _ := membership["title"].(string)
+		if title != "Atlas Operator" {
+			t.Fatalf("expected updated display name, got %q", title)
 		}
 	})
 }

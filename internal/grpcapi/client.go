@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/google/uuid"
 	"github.com/wayne/vuln_test/internal/config"
 	processingv1 "github.com/wayne/vuln_test/proto/processing/v1"
 	"google.golang.org/grpc"
@@ -16,6 +17,7 @@ type Client struct {
 	cfg      config.Config
 	conn     *grpc.ClientConn
 	Export   processingv1.ExportServiceClient
+	Jobs     processingv1.JobServiceClient
 	Artifact processingv1.ArtifactServiceClient
 	Preview  processingv1.PreviewServiceClient
 	Probe    processingv1.ProbeServiceClient
@@ -31,6 +33,7 @@ func NewClient(cfg config.Config) (*Client, error) {
 		cfg:      cfg,
 		conn:     conn,
 		Export:   processingv1.NewExportServiceClient(conn),
+		Jobs:     processingv1.NewJobServiceClient(conn),
 		Artifact: processingv1.NewArtifactServiceClient(conn),
 		Preview:  processingv1.NewPreviewServiceClient(conn),
 		Probe:    processingv1.NewProbeServiceClient(conn),
@@ -46,6 +49,6 @@ func (c *Client) Close() error {
 
 func (c *Client) InternalContext(parent context.Context) (context.Context, context.CancelFunc) {
 	ctx, cancel := context.WithTimeout(parent, 10*time.Second)
-	ctx = metadata.NewOutgoingContext(ctx, metadata.Pairs("x-internal-token", c.cfg.InternalToken))
+	ctx = metadata.NewOutgoingContext(ctx, metadata.Pairs("x-internal-token", c.cfg.InternalToken, "x-request-id", uuid.NewString()))
 	return ctx, cancel
 }

@@ -1,5 +1,7 @@
 package lib
 
+import "time"
+
 type Result struct {
 	Ordinal  string
 	ID       string
@@ -7,6 +9,7 @@ type Result struct {
 	Passed   bool
 	Evidence string
 	ErrText  string
+	Duration time.Duration
 }
 
 func Pass(entry TruthEntry, evidence string) Result {

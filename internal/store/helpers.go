@@ -21,10 +21,19 @@ func jsonMap(raw string) map[string]any {
 	}
 	out := map[string]any{}
 	_ = json.Unmarshal([]byte(raw), &out)
+	if out == nil {
+		return map[string]any{}
+	}
 	return out
 }
 
 func encodeJSON(v any) string {
+	if v == nil {
+		return "{}"
+	}
+	if values, ok := v.(map[string]any); ok && values == nil {
+		return "{}"
+	}
 	data, _ := json.Marshal(v)
 	return string(data)
 }

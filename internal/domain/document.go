@@ -11,4 +11,7 @@ type Document struct {
 	OwnerMembershipID string `json:"owner_membership_id"`
 	Visibility        string `json:"visibility"`
 	Status            string `json:"status"`
+	Version           int    `json:"version"`
+	CreatedAt         string `json:"created_at"`
+	UpdatedAt         string `json:"updated_at"`
 }
