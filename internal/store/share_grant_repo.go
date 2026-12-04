@@ -3,7 +3,7 @@ package store
 import (
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 const shareGrantColumns = `id, token, source_job_id, workspace_id, status, allow_clone, created_by, created_at, expires_at, revoked_at`

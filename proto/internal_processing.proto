@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package processing.v1;
 
-option go_package = "github.com/wayne/vuln_test/proto/processing/v1;processingv1";
+option go_package = "github.com/weizn11/atlas-local-docs/proto/processing/v1;processingv1";
 
 service ExportService {
   rpc RunExport(RunExportRequest) returns (RunExportResponse);

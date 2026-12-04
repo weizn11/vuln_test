@@ -31,7 +31,6 @@ Atlas Local Docs 是一个面向团队的本地资料自动化与交付服务。
 - `maya@cedar.local`
 - `parker@cedar.local`
 
-Maya 同时在 Cedar Operations 和 Atlas Research 中具有不同角色，便于演示多工作区成员身份。
 
 ## 快速开始
 

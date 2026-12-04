@@ -7,8 +7,8 @@ import (
 	"log"
 	"net/http"
 
-	authsvc "github.com/wayne/vuln_test/internal/auth"
-	"github.com/wayne/vuln_test/internal/store"
+	authsvc "github.com/weizn11/atlas-local-docs/internal/auth"
+	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
 type sessionContextKey struct{}

@@ -3,8 +3,8 @@ package app
 import (
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/domain"
-	"github.com/wayne/vuln_test/internal/store"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
 type MembershipService struct {
@@ -16,7 +16,7 @@ func NewMembershipService(db *sql.DB) *MembershipService {
 }
 
 func (s *MembershipService) Update(membershipID string, raw map[string]any) (domain.Membership, error) {
-	if err := store.UpdateMembershipRaw(s.db, membershipID, raw); err != nil {
+	if err := store.UpdateMembershipFields(s.db, membershipID, raw); err != nil {
 		return domain.Membership{}, err
 	}
 	return store.GetMembership(s.db, membershipID)

@@ -4,9 +4,9 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/wayne/vuln_test/internal/domain"
-	appimports "github.com/wayne/vuln_test/internal/imports"
-	"github.com/wayne/vuln_test/internal/store"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
+	appimports "github.com/weizn11/atlas-local-docs/internal/imports"
+	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
 func (e *Env) handleCreateImport(w http.ResponseWriter, r *http.Request, workspaceSlug string) {

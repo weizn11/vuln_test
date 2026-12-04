@@ -3,7 +3,7 @@ package store
 import (
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 const outboxColumns = `id, job_id, status, available_at, claimed_at, created_at`

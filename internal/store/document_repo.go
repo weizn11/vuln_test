@@ -3,7 +3,7 @@ package store
 import (
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 const documentSelectColumns = `d.id, d.workspace_id, w.slug, d.slug, d.title, d.body_source, d.template_id, d.owner_membership_id, d.visibility, d.status, d.version, d.created_at, d.updated_at`

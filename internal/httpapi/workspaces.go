@@ -3,7 +3,7 @@ package httpapi
 import (
 	"net/http"
 
-	"github.com/wayne/vuln_test/internal/store"
+	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
 func (e *Env) handleWorkspaces(w http.ResponseWriter, r *http.Request) {

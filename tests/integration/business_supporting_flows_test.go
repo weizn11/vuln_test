@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wayne/vuln_test/internal/app"
-	"github.com/wayne/vuln_test/internal/config"
+	"github.com/weizn11/atlas-local-docs/internal/app"
+	"github.com/weizn11/atlas-local-docs/internal/config"
 )
 
 func TestSupportingBusinessFlows(t *testing.T) {

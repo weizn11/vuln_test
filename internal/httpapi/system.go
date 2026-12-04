@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"github.com/wayne/vuln_test/internal/config"
+	"github.com/weizn11/atlas-local-docs/internal/config"
 )
 
 type aboutResponse struct {

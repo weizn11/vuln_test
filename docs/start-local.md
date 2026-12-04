@@ -43,7 +43,6 @@ make run
 | Northstar Studio | `leo@northstar.local` | Editor |
 | Cedar Operations | `maya@cedar.local` | Owner |
 | Cedar Operations | `parker@cedar.local` | Viewer |
-| Atlas Research | `maya@cedar.local` | Viewer |
 
 演示密码均为 `Demo123!`。
 

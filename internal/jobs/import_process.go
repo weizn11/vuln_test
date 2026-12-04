@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/wayne/vuln_test/internal/domain"
-	importsvc "github.com/wayne/vuln_test/internal/imports"
-	"github.com/wayne/vuln_test/internal/store"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
+	importsvc "github.com/weizn11/atlas-local-docs/internal/imports"
+	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
 func (p *Processor) processImportBatch(ctx context.Context, job domain.ProcessingJob) (jobOutput, error) {

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 func GetMembership(db *sql.DB, membershipID string) (domain.Membership, error) {
@@ -85,7 +85,7 @@ func MembershipForWorkspace(db *sql.DB, userID, workspaceSlug string) (domain.Me
 	return item, nil
 }
 
-func UpdateMembershipRaw(db *sql.DB, membershipID string, raw map[string]any) error {
+func UpdateMembershipFields(db *sql.DB, membershipID string, raw map[string]any) error {
 	if len(raw) == 0 {
 		return nil
 	}

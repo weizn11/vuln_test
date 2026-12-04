@@ -19,7 +19,3 @@ var/tmp/*
 !var/tmp/.gitkeep
 var/uploads/*
 !var/uploads/.gitkeep
-oracle/artifacts/*
-!oracle/artifacts/.gitkeep
-!oracle/artifacts/timing-baseline.json
-!oracle/artifacts/baseline-validation.md

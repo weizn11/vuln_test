@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/wayne/vuln_test/internal/config"
+	"github.com/weizn11/atlas-local-docs/internal/config"
 )
 
 // ReadFile 在独立进程中关闭文件，避免释放主进程持有的 SQLite POSIX 锁。

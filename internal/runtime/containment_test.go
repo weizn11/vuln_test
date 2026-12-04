@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	appRuntime "github.com/wayne/vuln_test/internal/runtime"
+	appRuntime "github.com/weizn11/atlas-local-docs/internal/runtime"
 )
 
 func TestPathWithin(t *testing.T) {

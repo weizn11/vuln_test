@@ -1,7 +1,0 @@
-{
-  "reset_max_seconds": 10,
-  "startup_max_seconds": 10,
-  "grpc_smoke_max_seconds": 10,
-  "run_one_max_seconds": 10,
-  "run_all_max_seconds": 30
-}

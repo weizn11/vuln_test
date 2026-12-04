@@ -3,7 +3,7 @@ package imports
 import (
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/store"
+	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
 func workspaceSlugByID(db *sql.DB, workspaceID string) (string, error) {

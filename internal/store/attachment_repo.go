@@ -3,7 +3,7 @@ package store
 import (
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 const attachmentColumns = `id, workspace_id, document_id, original_name, content_type, storage_key, size_bytes, checksum, source_kind, created_at`

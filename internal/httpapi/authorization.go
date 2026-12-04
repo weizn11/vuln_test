@@ -4,7 +4,7 @@ import (
 	"database/sql"
 	"net/http"
 
-	"github.com/wayne/vuln_test/internal/store"
+	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
 func (e *Env) authorizeWorkspace(w http.ResponseWriter, r *http.Request, workspaceSlug string, roles ...string) (store.SessionContext, bool) {

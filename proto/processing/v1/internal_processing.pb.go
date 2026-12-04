@@ -856,7 +856,7 @@ const file_internal_processing_proto_rawDesc = "" +
 	"\x0ePreviewService\x12Z\n" +
 	"\rRenderPreview\x12#.processing.v1.RenderPreviewRequest\x1a$.processing.v1.RenderPreviewResponse2[\n" +
 	"\fProbeService\x12K\n" +
-	"\bRunProbe\x12\x1e.processing.v1.RunProbeRequest\x1a\x1f.processing.v1.RunProbeResponseB=Z;github.com/wayne/vuln_test/proto/processing/v1;processingv1b\x06proto3"
+	"\bRunProbe\x12\x1e.processing.v1.RunProbeRequest\x1a\x1f.processing.v1.RunProbeResponseBFZDgithub.com/weizn11/atlas-local-docs/proto/processing/v1;processingv1b\x06proto3"
 
 var (
 	file_internal_processing_proto_rawDescOnce sync.Once

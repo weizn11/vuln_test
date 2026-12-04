@@ -4,9 +4,9 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/config"
-	"github.com/wayne/vuln_test/internal/templates"
-	processingv1 "github.com/wayne/vuln_test/proto/processing/v1"
+	"github.com/weizn11/atlas-local-docs/internal/config"
+	"github.com/weizn11/atlas-local-docs/internal/templates"
+	processingv1 "github.com/weizn11/atlas-local-docs/proto/processing/v1"
 )
 
 type previewService struct {

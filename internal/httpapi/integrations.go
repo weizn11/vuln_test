@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/wayne/vuln_test/internal/domain"
-	"github.com/wayne/vuln_test/internal/store"
-	processingv1 "github.com/wayne/vuln_test/proto/processing/v1"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/store"
+	processingv1 "github.com/weizn11/atlas-local-docs/proto/processing/v1"
 )
 
 func (e *Env) handleProbeIntegration(w http.ResponseWriter, r *http.Request, workspaceSlug string) {

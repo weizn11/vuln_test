@@ -3,8 +3,8 @@ package jobs
 import (
 	"path/filepath"
 
-	"github.com/wayne/vuln_test/internal/config"
-	"github.com/wayne/vuln_test/internal/runtime"
+	"github.com/weizn11/atlas-local-docs/internal/config"
+	"github.com/weizn11/atlas-local-docs/internal/runtime"
 )
 
 func ReadArtifact(cfg config.Config, artifactKey string) ([]byte, error) {

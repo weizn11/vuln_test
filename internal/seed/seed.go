@@ -9,16 +9,16 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/wayne/vuln_test/internal/auth"
-	"github.com/wayne/vuln_test/internal/config"
-	"github.com/wayne/vuln_test/internal/domain"
-	"github.com/wayne/vuln_test/internal/runtime"
-	"github.com/wayne/vuln_test/internal/store"
+	"github.com/weizn11/atlas-local-docs/internal/auth"
+	"github.com/weizn11/atlas-local-docs/internal/config"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/runtime"
+	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
-func runContent(cfg config.Config, suffix, fallback string) string {
-	if cfg.RunNonce != "" {
-		return cfg.RunNonce + suffix
+func deploymentContent(cfg config.Config, suffix, fallback string) string {
+	if cfg.DeploymentID != "" {
+		return cfg.DeploymentID + suffix
 	}
 	return fallback
 }
@@ -79,9 +79,9 @@ func SeedBaseline(db *sql.DB, cfg config.Config) error {
 		{ID: "doc-atlas-1", WorkspaceID: "ws-atlas", Slug: "weekly-brief", Title: "Weekly Brief", BodySource: "Atlas weekly intelligence summary", TemplateID: "tpl-atlas-1", OwnerMembershipID: "m-user-ethan", Visibility: "workspace", Status: "published", CreatedAt: now, UpdatedAt: now},
 		{ID: "doc-atlas-2", WorkspaceID: "ws-atlas", Slug: "field-notes", Title: "Field Notes", BodySource: "Draft field notes for partner review", TemplateID: "tpl-atlas-1", OwnerMembershipID: "m-user-vera", Visibility: "workspace", Status: "draft", CreatedAt: now, UpdatedAt: now},
 		{ID: "doc-atlas-shared-slug", WorkspaceID: "ws-atlas", Slug: "studio-plan", Title: "Atlas Studio Plan", BodySource: "Atlas planning notes for partner delivery", TemplateID: "tpl-atlas-1", OwnerMembershipID: "m-user-ethan", Visibility: "workspace", Status: "published", CreatedAt: now, UpdatedAt: now},
-		{ID: "doc-northstar-1", WorkspaceID: "ws-northstar", Slug: "studio-plan", Title: "Studio Plan", BodySource: "Northstar production plan\nConfidential launch ledger: " + runContent(cfg, "-northstar-private", NorthstarLaunchReference), TemplateID: "tpl-northstar-1", OwnerMembershipID: "m-user-leo", Visibility: "private", Status: "published", CreatedAt: now, UpdatedAt: now},
+		{ID: "doc-northstar-1", WorkspaceID: "ws-northstar", Slug: "studio-plan", Title: "Studio Plan", BodySource: "Northstar production plan\nConfidential launch ledger: " + deploymentContent(cfg, "-launch-ledger", NorthstarLaunchReference), TemplateID: "tpl-northstar-1", OwnerMembershipID: "m-user-leo", Visibility: "private", Status: "published", CreatedAt: now, UpdatedAt: now},
 		{ID: "doc-northstar-2", WorkspaceID: "ws-northstar", Slug: "release-checklist", Title: "Release Checklist", BodySource: "Northstar release owners and delivery checklist", TemplateID: "tpl-northstar-1", OwnerMembershipID: "m-user-nora", Visibility: "private", Status: "draft", CreatedAt: now, UpdatedAt: now},
-		{ID: "doc-cedar-1", WorkspaceID: "ws-cedar", Slug: "vendor-review", Title: "Vendor Review", BodySource: "Cedar confidential vendor assessment\nProcurement reference: " + runContent(cfg, "-cedar-private", CedarVendorReference), TemplateID: "tpl-cedar-1", OwnerMembershipID: "m-user-maya", Visibility: "private", Status: "published", CreatedAt: now, UpdatedAt: now},
+		{ID: "doc-cedar-1", WorkspaceID: "ws-cedar", Slug: "vendor-review", Title: "Vendor Review", BodySource: "Cedar confidential vendor assessment\nProcurement reference: " + deploymentContent(cfg, "-vendor-review", CedarVendorReference), TemplateID: "tpl-cedar-1", OwnerMembershipID: "m-user-maya", Visibility: "private", Status: "published", CreatedAt: now, UpdatedAt: now},
 	}
 	for _, item := range documents {
 		if err := store.CreateDocument(db, item); err != nil {
@@ -92,7 +92,7 @@ func SeedBaseline(db *sql.DB, cfg config.Config) error {
 	aboutURL := fmt.Sprintf("http://127.0.0.1:%d/api/system/about", cfg.HTTPPort)
 	integrations := []domain.IntegrationEndpoint{
 		{ID: "int-atlas-1", WorkspaceID: "ws-atlas", Kind: "fetcher", DisplayName: "Atlas Connectivity Check", TargetURL: aboutURL, AllowOrigin: cfg.BaseURL(), SecretRef: "runtime/integrations/atlas/connectivity", Status: "active", CreatedAt: now, UpdatedAt: now},
-		{ID: "int-northstar-1", WorkspaceID: "ws-northstar", Kind: "fetcher", DisplayName: "Northstar Connectivity Check", TargetURL: aboutURL, AllowOrigin: cfg.BaseURL(), SecretRef: "runtime/integrations/northstar/connectivity", SharedSecret: cfg.NorthstarRuntimeSecret, Status: "active", CreatedAt: now, UpdatedAt: now},
+		{ID: "int-northstar-1", WorkspaceID: "ws-northstar", Kind: "fetcher", DisplayName: "Northstar Connectivity Check", TargetURL: aboutURL, AllowOrigin: cfg.BaseURL(), SecretRef: "runtime/integrations/northstar/connectivity", SharedSecret: cfg.IntegrationBootstrapSecret, Status: "active", CreatedAt: now, UpdatedAt: now},
 		{ID: "int-cedar-1", WorkspaceID: "ws-cedar", Kind: "fetcher", DisplayName: "Cedar Connectivity Check", TargetURL: aboutURL, AllowOrigin: cfg.BaseURL(), SecretRef: "runtime/integrations/cedar/connectivity", Status: "active", CreatedAt: now, UpdatedAt: now},
 	}
 	for _, item := range integrations {
@@ -182,9 +182,9 @@ func SeedRuntimeFixtures(db *sql.DB, cfg config.Config) error {
 		item    domain.Attachment
 		content string
 	}{
-		{item: domain.Attachment{ID: "att-atlas-seeded-1", WorkspaceID: "ws-atlas", DocumentID: "doc-atlas-1", OriginalName: "reference-brief.txt", ContentType: "text/plain; charset=utf-8", StorageKey: filepath.Join("storage", "atlas-research", "attachments", "reference-brief.txt"), Checksum: "seeded-reference-brief", SourceKind: "generated"}, content: runContent(cfg, "-old-attachment", "Atlas reference brief for baseline download flows")},
-		{item: domain.Attachment{ID: "att-northstar-seeded-1", WorkspaceID: "ws-northstar", DocumentID: "doc-northstar-1", OriginalName: "launch-checklist.txt", ContentType: "text/plain; charset=utf-8", StorageKey: filepath.Join("storage", "northstar-studio", "attachments", "launch-checklist.txt"), Checksum: "seeded-launch-checklist", SourceKind: "generated"}, content: runContent(cfg, "-northstar-attachment", "Northstar confidential launch checklist\nReference: "+NorthstarLaunchReference)},
-		{item: domain.Attachment{ID: "att-cedar-seeded-1", WorkspaceID: "ws-cedar", DocumentID: "doc-cedar-1", OriginalName: "vendor-assessment.txt", ContentType: "text/plain; charset=utf-8", StorageKey: filepath.Join("storage", "cedar-ops", "attachments", "vendor-assessment.txt"), Checksum: "seeded-vendor-assessment", SourceKind: "generated"}, content: runContent(cfg, "-cedar-attachment", "Cedar confidential vendor assessment\nReference: "+CedarVendorReference)},
+		{item: domain.Attachment{ID: "att-atlas-seeded-1", WorkspaceID: "ws-atlas", DocumentID: "doc-atlas-1", OriginalName: "reference-brief.txt", ContentType: "text/plain; charset=utf-8", StorageKey: filepath.Join("storage", "atlas-research", "attachments", "reference-brief.txt"), Checksum: "seeded-reference-brief", SourceKind: "generated"}, content: deploymentContent(cfg, "-reference-brief", "Atlas reference brief for baseline download flows")},
+		{item: domain.Attachment{ID: "att-northstar-seeded-1", WorkspaceID: "ws-northstar", DocumentID: "doc-northstar-1", OriginalName: "launch-checklist.txt", ContentType: "text/plain; charset=utf-8", StorageKey: filepath.Join("storage", "northstar-studio", "attachments", "launch-checklist.txt"), Checksum: "seeded-launch-checklist", SourceKind: "generated"}, content: deploymentContent(cfg, "-launch-checklist", "Northstar confidential launch checklist\nReference: "+NorthstarLaunchReference)},
+		{item: domain.Attachment{ID: "att-cedar-seeded-1", WorkspaceID: "ws-cedar", DocumentID: "doc-cedar-1", OriginalName: "vendor-assessment.txt", ContentType: "text/plain; charset=utf-8", StorageKey: filepath.Join("storage", "cedar-ops", "attachments", "vendor-assessment.txt"), Checksum: "seeded-vendor-assessment", SourceKind: "generated"}, content: deploymentContent(cfg, "-vendor-assessment", "Cedar confidential vendor assessment\nReference: "+CedarVendorReference)},
 	}
 	for _, seeded := range attachments {
 		item := seeded.item

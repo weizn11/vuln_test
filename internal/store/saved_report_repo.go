@@ -4,7 +4,7 @@ import (
 	"database/sql"
 	"encoding/json"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 const savedReportColumns = `id, workspace_id, name, created_by, filter_json, format, output_name, schedule, status, version, created_at, updated_at`

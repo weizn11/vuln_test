@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/wayne/vuln_test/internal/config"
-	appRuntime "github.com/wayne/vuln_test/internal/runtime"
+	"github.com/weizn11/atlas-local-docs/internal/config"
+	appRuntime "github.com/weizn11/atlas-local-docs/internal/runtime"
 )
 
 func TestRunProgramPassesSeparateArguments(t *testing.T) {

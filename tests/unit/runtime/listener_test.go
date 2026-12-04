@@ -3,7 +3,7 @@ package runtime_test
 import (
 	"testing"
 
-	runtimepkg "github.com/wayne/vuln_test/internal/runtime"
+	runtimepkg "github.com/weizn11/atlas-local-docs/internal/runtime"
 )
 
 func TestResolveLoopbackAddrAllowsOnly127001(t *testing.T) {

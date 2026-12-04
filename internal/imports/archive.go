@@ -10,9 +10,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/wayne/vuln_test/internal/config"
-	"github.com/wayne/vuln_test/internal/domain"
-	"github.com/wayne/vuln_test/internal/runtime"
+	"github.com/weizn11/atlas-local-docs/internal/config"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/runtime"
 )
 
 const (

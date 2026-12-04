@@ -3,7 +3,7 @@ package grpcapi
 import (
 	"context"
 
-	processingv1 "github.com/wayne/vuln_test/proto/processing/v1"
+	processingv1 "github.com/weizn11/atlas-local-docs/proto/processing/v1"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

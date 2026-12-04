@@ -3,7 +3,7 @@ package store
 import (
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 const integrationColumns = `id, workspace_id, kind, display_name, target_url, allow_origin, secret_ref, shared_secret, probe_mode, schedule_json, status, created_at, updated_at`

@@ -9,13 +9,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/wayne/vuln_test/internal/config"
-	"github.com/wayne/vuln_test/internal/grpcapi"
-	"github.com/wayne/vuln_test/internal/httpapi"
-	"github.com/wayne/vuln_test/internal/jobs"
-	"github.com/wayne/vuln_test/internal/runtime"
-	"github.com/wayne/vuln_test/internal/seed"
-	"github.com/wayne/vuln_test/internal/store"
+	"github.com/weizn11/atlas-local-docs/internal/config"
+	"github.com/weizn11/atlas-local-docs/internal/grpcapi"
+	"github.com/weizn11/atlas-local-docs/internal/httpapi"
+	"github.com/weizn11/atlas-local-docs/internal/jobs"
+	"github.com/weizn11/atlas-local-docs/internal/runtime"
+	"github.com/weizn11/atlas-local-docs/internal/seed"
+	"github.com/weizn11/atlas-local-docs/internal/store"
 	"google.golang.org/grpc"
 )
 

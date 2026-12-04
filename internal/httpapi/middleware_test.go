@@ -5,8 +5,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/wayne/vuln_test/internal/auth"
-	"github.com/wayne/vuln_test/internal/store"
+	"github.com/weizn11/atlas-local-docs/internal/auth"
+	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
 func TestSessionDatabaseFailureIsNotUnauthorized(t *testing.T) {

@@ -4,7 +4,7 @@ import (
 	"database/sql"
 	"sync"
 
-	"github.com/wayne/vuln_test/internal/store"
+	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
 // PolicyCache 保存近期成员角色，减少高频内容操作的关系查询。

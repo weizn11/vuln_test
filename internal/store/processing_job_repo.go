@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 const processingJobColumns = `id, workspace_id, requested_by, kind, payload_json, status, result_key, result_json, error_code, error_message, attempts, available_at, claimed_by, claimed_at, created_at, started_at, finished_at, updated_at`

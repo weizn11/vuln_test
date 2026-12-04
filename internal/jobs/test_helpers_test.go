@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/wayne/vuln_test/internal/config"
-	"github.com/wayne/vuln_test/internal/domain"
-	appRuntime "github.com/wayne/vuln_test/internal/runtime"
-	"github.com/wayne/vuln_test/internal/store"
+	"github.com/weizn11/atlas-local-docs/internal/config"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
+	appRuntime "github.com/weizn11/atlas-local-docs/internal/runtime"
+	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
 type processorFixture struct {

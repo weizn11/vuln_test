@@ -4,7 +4,7 @@ import (
 	"database/sql"
 
 	"github.com/google/uuid"
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 func NewExportJob(workspaceID, documentID, requestedBy, format, profile string, parameters map[string]any) domain.ExportJob {

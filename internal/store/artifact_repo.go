@@ -3,7 +3,7 @@ package store
 import (
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 const artifactColumns = `id, job_id, workspace_id, name, kind, storage_key, content_type, size_bytes, checksum, created_at`

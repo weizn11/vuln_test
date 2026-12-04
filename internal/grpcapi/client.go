@@ -6,8 +6,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/wayne/vuln_test/internal/config"
-	processingv1 "github.com/wayne/vuln_test/proto/processing/v1"
+	"github.com/weizn11/atlas-local-docs/internal/config"
+	processingv1 "github.com/weizn11/atlas-local-docs/proto/processing/v1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/metadata"

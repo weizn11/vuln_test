@@ -3,7 +3,7 @@ package store
 import (
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 const probeRunColumns = `id, integration_id, job_id, workspace_id, requested_by, probe_mode, target_url, result_summary, evidence_key, status, response_status, created_at, started_at, finished_at`

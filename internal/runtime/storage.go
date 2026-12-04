@@ -4,7 +4,7 @@ import (
 	"io"
 	"path/filepath"
 
-	"github.com/wayne/vuln_test/internal/config"
+	"github.com/weizn11/atlas-local-docs/internal/config"
 )
 
 func SaveUploadedFile(cfg config.Config, baseDir, fileName string, src io.Reader) (string, int64, error) {

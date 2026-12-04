@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/wayne/vuln_test/internal/domain"
-	"github.com/wayne/vuln_test/internal/integrations"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/integrations"
 )
 
 func (p *Processor) processIntegrationProbe(ctx context.Context, job domain.ProcessingJob) (jobOutput, error) {

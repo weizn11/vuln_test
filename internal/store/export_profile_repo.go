@@ -3,7 +3,7 @@ package store
 import (
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 const exportProfileColumns = `id, workspace_id, name, format, parent_id, command_template, settings_json, status, created_at, updated_at`

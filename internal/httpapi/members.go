@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/wayne/vuln_test/internal/store"
+	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
 func (e *Env) handleListMembers(w http.ResponseWriter, r *http.Request, workspaceSlug string) {
@@ -53,7 +53,7 @@ func (e *Env) handleUpdateMember(w http.ResponseWriter, r *http.Request, workspa
 		writeError(w, http.StatusBadRequest, "invalid json")
 		return
 	}
-	if err := store.UpdateMembershipRaw(e.DB, membershipID, raw); err != nil {
+	if err := store.UpdateMembershipFields(e.DB, membershipID, raw); err != nil {
 		writeError(w, http.StatusUnprocessableEntity, "membership could not be updated")
 		return
 	}

@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 type SessionContext struct {

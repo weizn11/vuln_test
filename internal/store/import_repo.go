@@ -3,7 +3,7 @@ package store
 import (
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 const importBatchColumns = `id, workspace_id, archive_name, submitted_by, import_kind, staging_key, manifest_json, status, created_at, finished_at, error_message`

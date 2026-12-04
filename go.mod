@@ -1,4 +1,4 @@
-module github.com/wayne/vuln_test
+module github.com/weizn11/atlas-local-docs
 
 go 1.26.0
 

@@ -4,7 +4,7 @@ import (
 	"database/sql"
 	"fmt"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 func SearchDocuments(db *sql.DB, workspaceSlug, filter string) ([]domain.Document, error) {

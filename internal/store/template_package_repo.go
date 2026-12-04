@@ -3,7 +3,7 @@ package store
 import (
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 const templatePackageColumns = `id, workspace_id, name, manifest_json, storage_key, status, created_by, created_at, updated_at, published_at`

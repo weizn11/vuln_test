@@ -3,7 +3,7 @@ package store
 import (
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 const invitationColumns = `id, token, email, workspace_id, role, status, invited_by, created_at, expires_at, accepted_by, accepted_at`

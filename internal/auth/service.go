@@ -3,7 +3,7 @@ package auth
 import (
 	"database/sql"
 
-	"github.com/wayne/vuln_test/internal/store"
+	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
 type Service struct {

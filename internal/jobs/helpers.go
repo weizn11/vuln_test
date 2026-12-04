@@ -3,7 +3,7 @@ package jobs
 import (
 	"time"
 
-	"github.com/wayne/vuln_test/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
 )
 
 func storeNow() string {

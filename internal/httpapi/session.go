@@ -6,7 +6,7 @@ import (
 	"log"
 	"net/http"
 
-	authsvc "github.com/wayne/vuln_test/internal/auth"
+	authsvc "github.com/weizn11/atlas-local-docs/internal/auth"
 )
 
 func (e *Env) handleLogin(w http.ResponseWriter, r *http.Request) {

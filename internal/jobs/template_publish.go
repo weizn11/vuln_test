@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/wayne/vuln_test/internal/domain"
-	"github.com/wayne/vuln_test/internal/store"
-	"github.com/wayne/vuln_test/internal/templates"
+	"github.com/weizn11/atlas-local-docs/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/store"
+	"github.com/weizn11/atlas-local-docs/internal/templates"
 )
 
 func (p *Processor) processTemplatePublish(ctx context.Context, job domain.ProcessingJob) (jobOutput, error) {
