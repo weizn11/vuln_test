@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
+	"strings"
 )
 
 type Config struct {
@@ -15,6 +17,7 @@ type Config struct {
 	DataRoot                   string
 	DBPath                     string
 	UploadsDir                 string
+	SharedLibraryDir           string
 	StorageDir                 string
 	ExportsDir                 string
 	TmpDir                     string
@@ -23,10 +26,22 @@ type Config struct {
 	DeploymentID               string
 	IntegrationBootstrapSecret string
 	PartnerOrigin              string
+	TrustedProxies             []string
+	CapacityLimit              int
+	CapacityInspectorURL       string
 }
 
 func Default() Config {
 	root := "var"
+	sharedLibraryDir := os.Getenv("ATLAS_SHARED_LIBRARY_DIR")
+	if sharedLibraryDir == "" {
+		sharedLibraryDir = filepath.Join(root, "library")
+	}
+	capacityLimit, _ := strconv.Atoi(os.Getenv("ATLAS_CAPACITY_LIMIT"))
+	if capacityLimit <= 0 {
+		capacityLimit = 4
+	}
+	trustedProxies := strings.FieldsFunc(os.Getenv("ATLAS_TRUSTED_PROXIES"), func(r rune) bool { return r == ',' })
 	return Config{
 		HTTPPort:                   DefaultHTTPPort,
 		GRPCPort:                   DefaultGRPCPort,
@@ -34,6 +49,7 @@ func Default() Config {
 		DataRoot:                   root,
 		DBPath:                     filepath.Join(root, "app.db"),
 		UploadsDir:                 filepath.Join(root, "uploads"),
+		SharedLibraryDir:           sharedLibraryDir,
 		StorageDir:                 filepath.Join(root, "storage"),
 		ExportsDir:                 filepath.Join(root, "exports"),
 		TmpDir:                     filepath.Join(root, "tmp"),
@@ -42,6 +58,9 @@ func Default() Config {
 		DeploymentID:               runtimeSecret("ATLAS_DEPLOYMENT_ID"),
 		IntegrationBootstrapSecret: runtimeSecret("ATLAS_INTEGRATION_BOOTSTRAP_SECRET"),
 		PartnerOrigin:              os.Getenv("ATLAS_PARTNER_ORIGIN"),
+		TrustedProxies:             trustedProxies,
+		CapacityLimit:              capacityLimit,
+		CapacityInspectorURL:       os.Getenv("ATLAS_CAPACITY_INSPECTOR_URL"),
 	}
 }
 

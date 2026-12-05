@@ -100,6 +100,29 @@ func SeedBaseline(db *sql.DB, cfg config.Config) error {
 			return err
 		}
 	}
+	for _, workspace := range Workspaces {
+		if _, err := db.Exec(`insert into automation_policies (workspace_id, driver, use_sandbox, settings_json, updated_at) values (?, 'sandbox', 1, '{"layout":"standard"}', ?)`, workspace.ID, now); err != nil {
+			return err
+		}
+		keyMaterial := fmt.Sprintf("%x", sha256.Sum256([]byte(cfg.IntegrationBootstrapSecret+"/manifest-signing/"+workspace.ID)))
+		if _, err := db.Exec(`insert into signing_keys (id, workspace_id, key_name, key_material, active, created_at) values (?, ?, 'default', ?, 1, ?)`, "key-"+workspace.ID, workspace.ID, keyMaterial, now); err != nil {
+			return err
+		}
+	}
+	quotaSeeds := []struct {
+		workspaceID string
+		limit       int
+		used        int
+	}{
+		{workspaceID: "ws-atlas", limit: 20, used: 18},
+		{workspaceID: "ws-northstar", limit: 100, used: 12},
+		{workspaceID: "ws-cedar", limit: 50, used: 4},
+	}
+	for _, quota := range quotaSeeds {
+		if _, err := db.Exec(`insert into workspace_quotas (workspace_id, task_limit, task_used, updated_at) values (?, ?, ?, ?)`, quota.workspaceID, quota.limit, quota.used, now); err != nil {
+			return err
+		}
+	}
 
 	profiles := []domain.ExportProfile{
 		{ID: "profile-atlas-standard", WorkspaceID: "ws-atlas", Name: "portable", Format: "txt", CommandTemplate: `/usr/bin/printf 'title=%s\noutput=%s\n' "{{.Title}}" "{{.OutputName}}"`, Settings: map[string]any{"renderer": "/usr/bin/printf", "layout": "brief", "include_cover": false, "output_name": "weekly-brief"}, Status: "active", CreatedAt: now, UpdatedAt: now},

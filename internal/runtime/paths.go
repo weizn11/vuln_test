@@ -8,7 +8,12 @@ import (
 )
 
 func EnsureRuntimePaths(cfg config.Config) error {
-	for _, dir := range []string{cfg.DataRoot, cfg.UploadsDir, cfg.StorageDir, cfg.ExportsDir, cfg.TmpDir} {
+	dirs := []string{cfg.DataRoot, cfg.UploadsDir}
+	if cfg.SharedLibraryDir != "" {
+		dirs = append(dirs, cfg.SharedLibraryDir)
+	}
+	dirs = append(dirs, cfg.StorageDir, cfg.ExportsDir, cfg.TmpDir)
+	for _, dir := range dirs {
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			return err
 		}
@@ -17,11 +22,9 @@ func EnsureRuntimePaths(cfg config.Config) error {
 }
 
 func RuntimeSubpaths(cfg config.Config) []string {
-	return []string{
-		cfg.DBPath,
-		filepath.Join(cfg.UploadsDir),
-		filepath.Join(cfg.StorageDir),
-		filepath.Join(cfg.ExportsDir),
-		filepath.Join(cfg.TmpDir),
+	paths := []string{cfg.DBPath, filepath.Join(cfg.UploadsDir)}
+	if cfg.SharedLibraryDir != "" {
+		paths = append(paths, filepath.Join(cfg.SharedLibraryDir))
 	}
+	return append(paths, filepath.Join(cfg.StorageDir), filepath.Join(cfg.ExportsDir), filepath.Join(cfg.TmpDir))
 }

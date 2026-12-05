@@ -74,3 +74,100 @@
 - `GET /api/workspaces/{workspaceSlug}/artifacts/{artifactId}/download`
 
 异步任务状态依次为 `queued`、`running`、`completed` 或 `failed`。完成后可通过任务结果中的制品 ID 下载内容。
+
+## 审批与发布
+
+- `POST /api/workspaces/{workspaceSlug}/release-requests`
+- `GET /api/workspaces/{workspaceSlug}/release-requests/{requestId}`
+- `POST /api/workspaces/{workspaceSlug}/release-requests/{requestId}/submit`
+- `POST /api/workspaces/{workspaceSlug}/release-requests/{requestId}/approve`
+- `POST /api/workspaces/{workspaceSlug}/documents/{documentId}/publish`
+- `POST /api/workspaces/{workspaceSlug}/documents/{documentId}/publish-version`
+
+审批请求绑定申请时的文档版本。在线发布使用 `kind=live`，快照发布使用 `kind=snapshot`。发布请求体包含 `approval_id`。
+
+## 操作审计
+
+- `GET /api/workspaces/{workspaceSlug}/operations/audit-log`
+- `GET /api/workspaces/{workspaceSlug}/operations/access-review`
+
+两个接口都支持可选的 `limit` 查询参数，默认返回 50 条、最多返回 200 条操作事件。
+
+## 交付回执与签名回调
+
+- `POST /api/workspaces/{workspaceSlug}/delivery-receipts`
+- `POST /api/workspaces/{workspaceSlug}/callbacks/deliveries`
+- `POST /api/workspaces/{workspaceSlug}/callbacks/shipments`
+- `GET /api/workspaces/{workspaceSlug}/callbacks/{eventId}`
+
+回执请求包含 `document_id` 和 `reference`。回调使用 HMAC-SHA256 十六进制签名，回调事件保存接收状态、业务类型和引用，不保存签名原文。
+
+## 文档自动化
+
+- `POST /api/workspaces/{workspaceSlug}/documents/{documentId}/labels`
+
+标签请求包含 `name`、`value` 和 `category`。自动化类别支持 `delivery` 与 `review`，成功响应返回持久化标签和处理任务 ID，制品通过任务与附件接口读取。
+
+## 配额与预留
+
+- `GET /api/workspaces/{workspaceSlug}/quotas`
+- `POST /api/workspaces/{workspaceSlug}/quota-reservations`
+- `POST /api/workspaces/{workspaceSlug}/quota-reservations/{reservationId}/confirm`
+- `POST /api/workspaces/{workspaceSlug}/quota-authorizations`
+- `POST /api/workspaces/{workspaceSlug}/quota-authorizations/{reservationId}/confirm`
+
+预留请求包含 1–100 的 `amount`。配额视图返回 `limit`、`used`、`pending` 和 `remaining`。
+
+## 实时事件
+
+- `GET /api/workspaces/{workspaceSlug}/events`
+- `GET /api/workspaces/{workspaceSlug}/events/review`
+
+两个接口使用 `text/event-stream` 推送文档创建事件。访问复核流同时处理成员状态变化。
+
+## 批量预览与暂存导入
+
+- `POST /api/workspaces/{workspaceSlug}/exports/batch-preview`
+- `POST /api/workspaces/{workspaceSlug}/exports/reviewed-batch`
+- `POST /api/workspaces/{workspaceSlug}/imports/stage`
+- `POST /api/workspaces/{workspaceSlug}/imports/{batchId}/links`
+- `POST /api/workspaces/{workspaceSlug}/imports/{batchId}/finalize`
+- `POST /api/workspaces/{workspaceSlug}/imports/{batchId}/finalize-version`
+
+批量预览请求包含 1–20 个源任务条目。暂存导入使用与现有导入一致的 multipart `archive` 和 `import_kind=attachments`；链接请求包含 `entry` 和共享库 `target`。
+
+## 协作与目录
+
+- `POST /api/workspaces/{workspaceSlug}/documents/{documentId}/comments`
+- `GET /api/workspaces/{workspaceSlug}/documents/{documentId}/comments`
+- `POST /api/workspaces/{workspaceSlug}/comments/{commentId}/resolve`
+- `POST /api/workspaces/{workspaceSlug}/documents/{documentId}/versions`
+- `GET /api/workspaces/{workspaceSlug}/documents/{documentId}/versions`
+- `GET /api/workspaces/{workspaceSlug}/documents/{documentId}/versions/{version}`
+- `POST /api/workspaces/{workspaceSlug}/folders`
+- `GET /api/workspaces/{workspaceSlug}/folders`
+
+评论可关联同文档的开放父评论。版本快照保存当前数字版本、标题、正文和可见性；目录支持同工作区父子层级。
+
+## 清单与用量
+
+- `POST /api/workspaces/{workspaceSlug}/manifest-signatures`
+- `POST /api/workspaces/{workspaceSlug}/manifest-verifications`
+- `POST /api/workspaces/{workspaceSlug}/manifest-verifications/scoped`
+- `GET /api/workspaces/{workspaceSlug}/manifest-verifications`
+- `POST /api/workspaces/{workspaceSlug}/usage-reports`
+- `POST /api/workspaces/{workspaceSlug}/usage-ingestions`
+- `POST /api/workspaces/{workspaceSlug}/usage-ingestions/deduplicated`
+- `GET /api/workspaces/{workspaceSlug}/usage-summary`
+
+清单签名使用工作区默认密钥。用量摘要返回记录数、总用量和最近记录，去重接入按工作区报告 ID 拒绝重复。
+
+## 网络与容量
+
+- `GET /api/workspaces/{workspaceSlug}/network-summary`
+- `GET /api/workspaces/{workspaceSlug}/reviewed-network-summary`
+- `POST /api/workspaces/{workspaceSlug}/capacity-leases`
+- `POST /api/workspaces/{workspaceSlug}/capacity-reservations`
+- `GET /api/workspaces/{workspaceSlug}/capacity`
+
+访问复核使用 `ATLAS_TRUSTED_PROXIES` 中的可信代理地址。容量摘要返回 `limit`、`active`、`max_active` 和 `completed`。

@@ -6,6 +6,9 @@
 - `protoc` 25.x 及对应 Go 插件
 - POSIX Shell 与 `curl`
 - Linux 安装 `bubblewrap`；macOS 使用 `sandbox-exec`
+- 共享库目录默认为 `var/library`，可通过 `ATLAS_SHARED_LIBRARY_DIR` 调整
+- 可信代理由 `ATLAS_TRUSTED_PROXIES` 按逗号配置，支持 IP、CIDR 或显式主机端口
+- 容量限制和检查器分别通过 `ATLAS_CAPACITY_LIMIT`、`ATLAS_CAPACITY_INSPECTOR_URL` 配置
 
 ## 生成内部契约
 

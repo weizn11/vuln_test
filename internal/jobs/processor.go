@@ -29,6 +29,7 @@ var workerJobKinds = []string{
 	domain.JobKindTemplatePublish,
 	domain.JobKindExportClone,
 	domain.JobKindImportProcess,
+	domain.JobKindAutomationRender,
 }
 
 // Processor consumes persisted processing jobs and records their products.
@@ -167,6 +168,8 @@ func (p *Processor) process(ctx context.Context, job domain.ProcessingJob) (jobO
 		return p.processExportClone(ctx, job)
 	case domain.JobKindImportProcess:
 		return p.processImportBatch(ctx, job)
+	case domain.JobKindAutomationRender:
+		return p.processAutomationExport(ctx, job)
 	default:
 		return jobOutput{}, fmt.Errorf("unsupported job kind %q", job.Kind)
 	}

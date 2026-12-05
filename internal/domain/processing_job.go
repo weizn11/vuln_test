@@ -8,6 +8,7 @@ const (
 	JobKindReportRender     = "report.render"
 	JobKindTemplatePublish  = "template.publish"
 	JobKindIntegrationProbe = "integration.probe"
+	JobKindAutomationRender = "automation.render"
 
 	JobKindDocumentExport = JobKindExportRender
 	JobKindReportExport   = JobKindReportRender

@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
+	"github.com/weizn11/atlas-local-docs/internal/eventbus"
 	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
@@ -62,5 +63,9 @@ func (e *Env) handleUpdateMember(w http.ResponseWriter, r *http.Request, workspa
 		writeError(w, http.StatusNotFound, "membership not found")
 		return
 	}
+	eventbus.Default().PublishContext(r.Context(), eventbus.Event{
+		Topic: "membership.changed", WorkspaceID: workspace.ID, ActorID: item.UserID,
+		Data: map[string]any{"membership_id": item.ID, "user_id": item.UserID, "role": item.Role, "status": item.Status},
+	})
 	writeJSON(w, http.StatusOK, item)
 }

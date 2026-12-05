@@ -3,8 +3,11 @@ package httpapi
 import (
 	"encoding/json"
 	"net/http"
+	"time"
 
+	"github.com/weizn11/atlas-local-docs/internal/auditlog"
 	"github.com/weizn11/atlas-local-docs/internal/domain"
+	"github.com/weizn11/atlas-local-docs/internal/eventbus"
 	"github.com/weizn11/atlas-local-docs/internal/store"
 )
 
@@ -81,6 +84,17 @@ func (e *Env) handleCreateDocument(w http.ResponseWriter, r *http.Request, works
 		writeError(w, http.StatusConflict, "document could not be created")
 		return
 	}
+	_ = auditlog.NewService(e.DB).Record(r.Context(), auditlog.Event{
+		WorkspaceID: workspace.ID, ActorMembershipID: membership.ID, Action: "document.created",
+		ResourceID: item.ID, Detail: item.Title,
+	})
+	eventbus.Default().PublishContext(r.Context(), eventbus.Event{
+		Topic: "document.created", WorkspaceID: workspace.ID, DocumentID: item.ID, ActorID: session.User.ID,
+		Data: map[string]any{
+			"title": item.Title, "slug": item.Slug, "status": item.Status,
+			"visibility": item.Visibility, "created_at": time.Now().UTC().Format(time.RFC3339),
+		},
+	})
 	item.WorkspaceSlug = workspaceSlug
 	writeJSON(w, http.StatusCreated, item)
 }

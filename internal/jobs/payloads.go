@@ -55,6 +55,16 @@ type ImportProcessPayload struct {
 	StagingKey string `json:"staging_key"`
 }
 
+// AutomationRenderPayload identifies the document label category to render.
+type AutomationRenderPayload struct {
+	DocumentID string `json:"document_id"`
+	Category   string `json:"category"`
+	Strict     bool   `json:"strict"`
+}
+
+// AutomationExportPayload retains the export-oriented name used by the worker.
+type AutomationExportPayload = AutomationRenderPayload
+
 func decodePayload(raw map[string]any, destination any) error {
 	if raw == nil {
 		return errors.New("job parameters are missing")

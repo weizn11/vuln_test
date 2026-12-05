@@ -16,7 +16,7 @@ func TestVersionedMigrationMatchesCurrentSchema(t *testing.T) {
 	}
 	legacy.SetMaxOpenConns(1)
 	defer legacy.Close()
-	for _, name := range []string{"001_init.sql", "002_business_foundation.sql"} {
+	for _, name := range []string{"001_init.sql", "002_business_foundation.sql", "003_workflow_collaboration.sql"} {
 		data, err := os.ReadFile(filepath.Join("..", "..", "migrations", name))
 		if err != nil {
 			t.Fatal(err)
